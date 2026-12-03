@@ -3,35 +3,121 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tips</title>
 <style>
-body{margin:0 auto;max-width:760px;padding:48px 24px;font:16px/1.8 system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;color:#202124}
-h1{font-size:2rem;margin:0 0 1.5em}
-ul{list-style:none;padding:0}
-li{padding:1em 0;border-bottom:1px solid #dce0e4}
-li a{font-size:1.2rem;font-weight:700;color:#254d77}
-time{float:right;color:#666b73;font-size:.85rem}
-a{color:#254d77}
-.note{margin-top:3em;font-size:.9rem;color:#444}
-.note h2{font-size:1rem;margin:0 0 .3em}
-.note ul{padding-left:1.2em;margin:0}
-.note li{padding:0;border:0}
-li p{margin:.3em 0 0;color:#666b73;font-size:.95rem}
+:root{
+  --washi:#f5eee0;--washi2:#fbf7ee;--ai:#1f3a5f;--ai2:#2c4f7c;
+  --shu:#c2402d;--kin:#b08a3a;--sumi:#1c2430;--mute:#5b6470;
+  --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","BIZ UDPMincho",serif;
+  --gothic:system-ui,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--washi);color:var(--sumi);font:16px/1.8 var(--gothic);
+  background-image:radial-gradient(rgba(176,138,58,.10) 1px,transparent 1.2px);background-size:22px 22px}
+a{color:var(--ai)}
+
+/* 見出し：藍地に青海波，右にゴシックの窓 */
+header{position:relative;overflow:hidden;background:var(--ai);color:var(--washi2)}
+.wave{position:absolute;inset:0;width:100%;height:100%}
+header .in{position:relative;max-width:760px;margin:0 auto;padding:44px 24px 36px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+h1{margin:0;font:700 3.4rem/1 var(--mincho);letter-spacing:.14em;display:flex;align-items:center;gap:.5em}
+.hanko{width:2.6rem;height:2.6rem;background:var(--shu);color:var(--washi2);border-radius:5px;
+  display:grid;place-items:center;font:700 1.5rem/1 var(--mincho);transform:rotate(-4deg);
+  box-shadow:0 0 0 2px var(--ai),0 0 0 3px rgba(245,238,224,.5)}
+.lead{margin:.9em 0 0;font:.95rem/1.7 var(--mincho);letter-spacing:.12em;color:rgba(251,247,238,.85)}
+.arch{width:92px;height:auto;flex:none;margin-bottom:-36px;align-self:flex-end}
+.a1{fill:var(--washi);stroke:var(--kin);stroke-width:1.6}
+.a2{fill:none;stroke:var(--ai);stroke-width:1}
+.a3{fill:var(--shu)}
+
+/* 鎖：見出し下の区切り */
+.chain{height:18px;background:var(--washi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke-width='2'%3E%3Crect x='2' y='3' width='28' height='12' rx='6' stroke='%23b08a3a'/%3E%3Crect x='20' y='3' width='28' height='12' rx='6' stroke='%231f3a5f'/%3E%3Crect x='-16' y='3' width='28' height='12' rx='6' stroke='%231f3a5f'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;
+  border-bottom:1px solid rgba(31,58,95,.25)}
+
+main{max-width:760px;margin:0 auto;padding:52px 24px 24px}
+ul.blocks{list-style:none;margin:0;padding:0}
+.blocks li{position:relative;display:grid;grid-template-columns:64px 1fr auto;column-gap:16px;
+  align-items:baseline;margin:0 0 34px;padding:18px 22px 18px 16px;background:var(--washi2);
+  border:1px solid var(--ai);
+  box-shadow:inset 0 0 0 4px var(--washi2),inset 0 0 0 5px rgba(31,58,95,.3),3px 3px 0 rgba(31,58,95,.12);
+  transition:box-shadow .2s}
+.blocks li:hover{box-shadow:inset 0 0 0 4px var(--washi2),inset 0 0 0 5px var(--shu),3px 3px 0 rgba(194,64,45,.25)}
+.blocks li:last-child{margin-bottom:0}
+/* 角の菱形 */
+.blocks li::before{content:"";position:absolute;top:-5px;right:18px;width:9px;height:9px;
+  background:var(--shu);transform:rotate(45deg)}
+/* 次のブロックへつながる鎖の輪（カードの背後を通る） */
+.blocks li:not(:last-child)::after{content:"";position:absolute;z-index:-1;left:33px;bottom:-28px;
+  width:15px;height:44px;border:2px solid var(--kin);border-radius:8px;background:transparent}
+.no{grid-row:1/span 2;align-self:center;text-align:center;font:700 2rem/1 var(--mincho);color:var(--shu);
+  border-right:1px solid rgba(31,58,95,.25);padding-right:12px}
+.no small{display:block;font:600 .55rem/1 var(--gothic);letter-spacing:.2em;color:var(--mute);margin-bottom:.5em}
+.blocks a{font:700 1.2rem/1.5 var(--mincho);color:var(--ai);text-decoration:none}
+.blocks a::after{content:"";position:absolute;inset:0}
+.blocks a:hover{color:var(--shu)}
+time{font:.8rem var(--gothic);letter-spacing:.08em;color:var(--mute);white-space:nowrap}
+.blocks p{grid-column:2/-1;margin:.35em 0 0;color:var(--mute);font-size:.92rem;line-height:1.75}
+
+.note{margin:64px 0 0;padding:22px 26px;font-size:.88rem;color:#3d4550;position:relative;
+  border-top:1px solid var(--kin);border-bottom:1px solid var(--kin)}
+.note::before,.note::after{content:"";position:absolute;left:50%;width:9px;height:9px;background:var(--washi);
+  border:1px solid var(--kin);transform:translateX(-50%) rotate(45deg)}
+.note::before{top:-5px}.note::after{bottom:-5px}
+.note h2{margin:0 0 .5em;font:700 1rem var(--mincho);letter-spacing:.2em;color:var(--ai)}
+.note ul{margin:0;padding-left:1.2em;list-style:"◆ "}
+.note li{padding:0;margin:.2em 0}
+.note li::marker{color:var(--shu);font-size:.7em}
+footer{max-width:760px;margin:0 auto;padding:28px 24px 48px;text-align:center;font:.75rem var(--gothic);
+  letter-spacing:.2em;color:var(--mute)}
+
+@media(max-width:560px){
+  h1{font-size:2.6rem}.arch{width:68px;margin-bottom:-30px}
+  .blocks li{grid-template-columns:50px 1fr;padding:16px 16px 16px 12px;column-gap:12px}
+  time{grid-column:2;grid-row:2;font-size:.75rem}
+  .blocks p{grid-row:3}
+  .no{grid-row:1/span 3;font-size:1.5rem;padding-right:8px}
+  .blocks li:not(:last-child)::after{left:25px}
+}
+@media(prefers-reduced-motion:reduce){.blocks li{transition:none}}
 </style></head><body>
-<h1>Tips</h1>
-<ul>
-<li><a href="articles/wal.html">WALとは？</a><time>2026-11-25</time><p>Write-Ahead Loggingの仕組み，障害復旧，書き込み性能，Checkpointを図解する．</p></li>
-<li><a href="articles/parquet.html">Parquetとは？</a><time>2026-11-25</time><p>Apache Parquetの列指向の保存構造，CSVとの違い，Row Group，Column Chunk，Page，Pythonでの利用方法を図解する．</p></li>
-<li><a href="articles/parquet-compression.html">Parquetの圧縮アルゴリズムとは？</a><time>2026-11-25</time><p>Parquetの符号化と圧縮コーデックの仕組みを図解し，アルゴリズムごとの特徴を比較する．</p></li>
-<li><a href="articles/aggregator.html">DEX Aggregatorとは？</a><time>2026-11-25</time><p>DEX Aggregatorの経路探索と1inch，ParaSwap，KyberSwap，0x，MetaMask Swapの違いを図解する．</p></li>
-<li><a href="articles/row-column-oriented-db.html">行指向・列指向DBとは？</a><time>2026-11-24</time><p>行指向と列指向のデータベースの違い，保存構造，OLTP・OLAP，BigQueryやParquetとの関係を図解する．</p></li>
-<li><a href="articles/permit2.html">Permit2とは？</a><time>2026-11-24</time><p>Approve，Permit（EIP-2612），Permit2の違いと権限管理の仕組みを図解する．</p></li>
-<li><a href="articles/create2.html">CREATE2とは？</a><time>2026-11-24</time><p>CREATEとCREATE2の違い，アドレスの導出，Uniswap V2やCounterfactual Deploymentを図解する．</p></li>
+<header>
+<svg class="wave" viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><symbol id="w" overflow="visible"><circle r="20" fill="#1f3a5f" stroke="#f5eee0" stroke-opacity=".2"/><circle r="15" fill="#1f3a5f" stroke="#f5eee0" stroke-opacity=".2"/><circle r="10" fill="#1f3a5f" stroke="#f5eee0" stroke-opacity=".2"/><circle r="5" fill="#1f3a5f" stroke="#f5eee0" stroke-opacity=".2"/></symbol></defs><g class="wv"><use href="#w" x="-20" y="0"/><use href="#w" x="20" y="0"/><use href="#w" x="60" y="0"/><use href="#w" x="100" y="0"/><use href="#w" x="140" y="0"/><use href="#w" x="180" y="0"/><use href="#w" x="220" y="0"/><use href="#w" x="260" y="0"/><use href="#w" x="300" y="0"/><use href="#w" x="340" y="0"/><use href="#w" x="380" y="0"/><use href="#w" x="420" y="0"/><use href="#w" x="460" y="0"/><use href="#w" x="500" y="0"/><use href="#w" x="540" y="0"/><use href="#w" x="580" y="0"/><use href="#w" x="620" y="0"/><use href="#w" x="660" y="0"/><use href="#w" x="700" y="0"/><use href="#w" x="740" y="0"/><use href="#w" x="780" y="0"/><use href="#w" x="820" y="0"/><use href="#w" x="0" y="10"/><use href="#w" x="40" y="10"/><use href="#w" x="80" y="10"/><use href="#w" x="120" y="10"/><use href="#w" x="160" y="10"/><use href="#w" x="200" y="10"/><use href="#w" x="240" y="10"/><use href="#w" x="280" y="10"/><use href="#w" x="320" y="10"/><use href="#w" x="360" y="10"/><use href="#w" x="400" y="10"/><use href="#w" x="440" y="10"/><use href="#w" x="480" y="10"/><use href="#w" x="520" y="10"/><use href="#w" x="560" y="10"/><use href="#w" x="600" y="10"/><use href="#w" x="640" y="10"/><use href="#w" x="680" y="10"/><use href="#w" x="720" y="10"/><use href="#w" x="760" y="10"/><use href="#w" x="800" y="10"/><use href="#w" x="-20" y="20"/><use href="#w" x="20" y="20"/><use href="#w" x="60" y="20"/><use href="#w" x="100" y="20"/><use href="#w" x="140" y="20"/><use href="#w" x="180" y="20"/><use href="#w" x="220" y="20"/><use href="#w" x="260" y="20"/><use href="#w" x="300" y="20"/><use href="#w" x="340" y="20"/><use href="#w" x="380" y="20"/><use href="#w" x="420" y="20"/><use href="#w" x="460" y="20"/><use href="#w" x="500" y="20"/><use href="#w" x="540" y="20"/><use href="#w" x="580" y="20"/><use href="#w" x="620" y="20"/><use href="#w" x="660" y="20"/><use href="#w" x="700" y="20"/><use href="#w" x="740" y="20"/><use href="#w" x="780" y="20"/><use href="#w" x="820" y="20"/><use href="#w" x="0" y="30"/><use href="#w" x="40" y="30"/><use href="#w" x="80" y="30"/><use href="#w" x="120" y="30"/><use href="#w" x="160" y="30"/><use href="#w" x="200" y="30"/><use href="#w" x="240" y="30"/><use href="#w" x="280" y="30"/><use href="#w" x="320" y="30"/><use href="#w" x="360" y="30"/><use href="#w" x="400" y="30"/><use href="#w" x="440" y="30"/><use href="#w" x="480" y="30"/><use href="#w" x="520" y="30"/><use href="#w" x="560" y="30"/><use href="#w" x="600" y="30"/><use href="#w" x="640" y="30"/><use href="#w" x="680" y="30"/><use href="#w" x="720" y="30"/><use href="#w" x="760" y="30"/><use href="#w" x="800" y="30"/><use href="#w" x="-20" y="40"/><use href="#w" x="20" y="40"/><use href="#w" x="60" y="40"/><use href="#w" x="100" y="40"/><use href="#w" x="140" y="40"/><use href="#w" x="180" y="40"/><use href="#w" x="220" y="40"/><use href="#w" x="260" y="40"/><use href="#w" x="300" y="40"/><use href="#w" x="340" y="40"/><use href="#w" x="380" y="40"/><use href="#w" x="420" y="40"/><use href="#w" x="460" y="40"/><use href="#w" x="500" y="40"/><use href="#w" x="540" y="40"/><use href="#w" x="580" y="40"/><use href="#w" x="620" y="40"/><use href="#w" x="660" y="40"/><use href="#w" x="700" y="40"/><use href="#w" x="740" y="40"/><use href="#w" x="780" y="40"/><use href="#w" x="820" y="40"/><use href="#w" x="0" y="50"/><use href="#w" x="40" y="50"/><use href="#w" x="80" y="50"/><use href="#w" x="120" y="50"/><use href="#w" x="160" y="50"/><use href="#w" x="200" y="50"/><use href="#w" x="240" y="50"/><use href="#w" x="280" y="50"/><use href="#w" x="320" y="50"/><use href="#w" x="360" y="50"/><use href="#w" x="400" y="50"/><use href="#w" x="440" y="50"/><use href="#w" x="480" y="50"/><use href="#w" x="520" y="50"/><use href="#w" x="560" y="50"/><use href="#w" x="600" y="50"/><use href="#w" x="640" y="50"/><use href="#w" x="680" y="50"/><use href="#w" x="720" y="50"/><use href="#w" x="760" y="50"/><use href="#w" x="800" y="50"/><use href="#w" x="-20" y="60"/><use href="#w" x="20" y="60"/><use href="#w" x="60" y="60"/><use href="#w" x="100" y="60"/><use href="#w" x="140" y="60"/><use href="#w" x="180" y="60"/><use href="#w" x="220" y="60"/><use href="#w" x="260" y="60"/><use href="#w" x="300" y="60"/><use href="#w" x="340" y="60"/><use href="#w" x="380" y="60"/><use href="#w" x="420" y="60"/><use href="#w" x="460" y="60"/><use href="#w" x="500" y="60"/><use href="#w" x="540" y="60"/><use href="#w" x="580" y="60"/><use href="#w" x="620" y="60"/><use href="#w" x="660" y="60"/><use href="#w" x="700" y="60"/><use href="#w" x="740" y="60"/><use href="#w" x="780" y="60"/><use href="#w" x="820" y="60"/><use href="#w" x="0" y="70"/><use href="#w" x="40" y="70"/><use href="#w" x="80" y="70"/><use href="#w" x="120" y="70"/><use href="#w" x="160" y="70"/><use href="#w" x="200" y="70"/><use href="#w" x="240" y="70"/><use href="#w" x="280" y="70"/><use href="#w" x="320" y="70"/><use href="#w" x="360" y="70"/><use href="#w" x="400" y="70"/><use href="#w" x="440" y="70"/><use href="#w" x="480" y="70"/><use href="#w" x="520" y="70"/><use href="#w" x="560" y="70"/><use href="#w" x="600" y="70"/><use href="#w" x="640" y="70"/><use href="#w" x="680" y="70"/><use href="#w" x="720" y="70"/><use href="#w" x="760" y="70"/><use href="#w" x="800" y="70"/><use href="#w" x="-20" y="80"/><use href="#w" x="20" y="80"/><use href="#w" x="60" y="80"/><use href="#w" x="100" y="80"/><use href="#w" x="140" y="80"/><use href="#w" x="180" y="80"/><use href="#w" x="220" y="80"/><use href="#w" x="260" y="80"/><use href="#w" x="300" y="80"/><use href="#w" x="340" y="80"/><use href="#w" x="380" y="80"/><use href="#w" x="420" y="80"/><use href="#w" x="460" y="80"/><use href="#w" x="500" y="80"/><use href="#w" x="540" y="80"/><use href="#w" x="580" y="80"/><use href="#w" x="620" y="80"/><use href="#w" x="660" y="80"/><use href="#w" x="700" y="80"/><use href="#w" x="740" y="80"/><use href="#w" x="780" y="80"/><use href="#w" x="820" y="80"/><use href="#w" x="0" y="90"/><use href="#w" x="40" y="90"/><use href="#w" x="80" y="90"/><use href="#w" x="120" y="90"/><use href="#w" x="160" y="90"/><use href="#w" x="200" y="90"/><use href="#w" x="240" y="90"/><use href="#w" x="280" y="90"/><use href="#w" x="320" y="90"/><use href="#w" x="360" y="90"/><use href="#w" x="400" y="90"/><use href="#w" x="440" y="90"/><use href="#w" x="480" y="90"/><use href="#w" x="520" y="90"/><use href="#w" x="560" y="90"/><use href="#w" x="600" y="90"/><use href="#w" x="640" y="90"/><use href="#w" x="680" y="90"/><use href="#w" x="720" y="90"/><use href="#w" x="760" y="90"/><use href="#w" x="800" y="90"/><use href="#w" x="-20" y="100"/><use href="#w" x="20" y="100"/><use href="#w" x="60" y="100"/><use href="#w" x="100" y="100"/><use href="#w" x="140" y="100"/><use href="#w" x="180" y="100"/><use href="#w" x="220" y="100"/><use href="#w" x="260" y="100"/><use href="#w" x="300" y="100"/><use href="#w" x="340" y="100"/><use href="#w" x="380" y="100"/><use href="#w" x="420" y="100"/><use href="#w" x="460" y="100"/><use href="#w" x="500" y="100"/><use href="#w" x="540" y="100"/><use href="#w" x="580" y="100"/><use href="#w" x="620" y="100"/><use href="#w" x="660" y="100"/><use href="#w" x="700" y="100"/><use href="#w" x="740" y="100"/><use href="#w" x="780" y="100"/><use href="#w" x="820" y="100"/><use href="#w" x="0" y="110"/><use href="#w" x="40" y="110"/><use href="#w" x="80" y="110"/><use href="#w" x="120" y="110"/><use href="#w" x="160" y="110"/><use href="#w" x="200" y="110"/><use href="#w" x="240" y="110"/><use href="#w" x="280" y="110"/><use href="#w" x="320" y="110"/><use href="#w" x="360" y="110"/><use href="#w" x="400" y="110"/><use href="#w" x="440" y="110"/><use href="#w" x="480" y="110"/><use href="#w" x="520" y="110"/><use href="#w" x="560" y="110"/><use href="#w" x="600" y="110"/><use href="#w" x="640" y="110"/><use href="#w" x="680" y="110"/><use href="#w" x="720" y="110"/><use href="#w" x="760" y="110"/><use href="#w" x="800" y="110"/><use href="#w" x="-20" y="120"/><use href="#w" x="20" y="120"/><use href="#w" x="60" y="120"/><use href="#w" x="100" y="120"/><use href="#w" x="140" y="120"/><use href="#w" x="180" y="120"/><use href="#w" x="220" y="120"/><use href="#w" x="260" y="120"/><use href="#w" x="300" y="120"/><use href="#w" x="340" y="120"/><use href="#w" x="380" y="120"/><use href="#w" x="420" y="120"/><use href="#w" x="460" y="120"/><use href="#w" x="500" y="120"/><use href="#w" x="540" y="120"/><use href="#w" x="580" y="120"/><use href="#w" x="620" y="120"/><use href="#w" x="660" y="120"/><use href="#w" x="700" y="120"/><use href="#w" x="740" y="120"/><use href="#w" x="780" y="120"/><use href="#w" x="820" y="120"/><use href="#w" x="0" y="130"/><use href="#w" x="40" y="130"/><use href="#w" x="80" y="130"/><use href="#w" x="120" y="130"/><use href="#w" x="160" y="130"/><use href="#w" x="200" y="130"/><use href="#w" x="240" y="130"/><use href="#w" x="280" y="130"/><use href="#w" x="320" y="130"/><use href="#w" x="360" y="130"/><use href="#w" x="400" y="130"/><use href="#w" x="440" y="130"/><use href="#w" x="480" y="130"/><use href="#w" x="520" y="130"/><use href="#w" x="560" y="130"/><use href="#w" x="600" y="130"/><use href="#w" x="640" y="130"/><use href="#w" x="680" y="130"/><use href="#w" x="720" y="130"/><use href="#w" x="760" y="130"/><use href="#w" x="800" y="130"/><use href="#w" x="-20" y="140"/><use href="#w" x="20" y="140"/><use href="#w" x="60" y="140"/><use href="#w" x="100" y="140"/><use href="#w" x="140" y="140"/><use href="#w" x="180" y="140"/><use href="#w" x="220" y="140"/><use href="#w" x="260" y="140"/><use href="#w" x="300" y="140"/><use href="#w" x="340" y="140"/><use href="#w" x="380" y="140"/><use href="#w" x="420" y="140"/><use href="#w" x="460" y="140"/><use href="#w" x="500" y="140"/><use href="#w" x="540" y="140"/><use href="#w" x="580" y="140"/><use href="#w" x="620" y="140"/><use href="#w" x="660" y="140"/><use href="#w" x="700" y="140"/><use href="#w" x="740" y="140"/><use href="#w" x="780" y="140"/><use href="#w" x="820" y="140"/><use href="#w" x="0" y="150"/><use href="#w" x="40" y="150"/><use href="#w" x="80" y="150"/><use href="#w" x="120" y="150"/><use href="#w" x="160" y="150"/><use href="#w" x="200" y="150"/><use href="#w" x="240" y="150"/><use href="#w" x="280" y="150"/><use href="#w" x="320" y="150"/><use href="#w" x="360" y="150"/><use href="#w" x="400" y="150"/><use href="#w" x="440" y="150"/><use href="#w" x="480" y="150"/><use href="#w" x="520" y="150"/><use href="#w" x="560" y="150"/><use href="#w" x="600" y="150"/><use href="#w" x="640" y="150"/><use href="#w" x="680" y="150"/><use href="#w" x="720" y="150"/><use href="#w" x="760" y="150"/><use href="#w" x="800" y="150"/><use href="#w" x="-20" y="160"/><use href="#w" x="20" y="160"/><use href="#w" x="60" y="160"/><use href="#w" x="100" y="160"/><use href="#w" x="140" y="160"/><use href="#w" x="180" y="160"/><use href="#w" x="220" y="160"/><use href="#w" x="260" y="160"/><use href="#w" x="300" y="160"/><use href="#w" x="340" y="160"/><use href="#w" x="380" y="160"/><use href="#w" x="420" y="160"/><use href="#w" x="460" y="160"/><use href="#w" x="500" y="160"/><use href="#w" x="540" y="160"/><use href="#w" x="580" y="160"/><use href="#w" x="620" y="160"/><use href="#w" x="660" y="160"/><use href="#w" x="700" y="160"/><use href="#w" x="740" y="160"/><use href="#w" x="780" y="160"/><use href="#w" x="820" y="160"/></g></svg>
+<div class="in">
+<div>
+<h1>Tips<span class="hanko" title="鎖">鎖</span></h1>
+<p class="lead">ブロックチェーンとデータの覚え書き</p>
+</div>
+<svg class="arch" viewBox="0 0 120 150" aria-hidden="true">
+<path d="M8,150V72Q8,26 60,4Q112,26 112,72V150Z" class="a1"/>
+<path d="M15,150V74Q15,32 60,13Q105,32 105,74V150" class="a2"/>
+<circle cx="60" cy="56" r="19" class="a2"/>
+<circle cx="60" cy="47" r="8.5" class="a2"/><circle cx="60" cy="65" r="8.5" class="a2"/>
+<circle cx="51" cy="56" r="8.5" class="a2"/><circle cx="69" cy="56" r="8.5" class="a2"/>
+<circle cx="60" cy="56" r="3.2" class="a3"/>
+<path d="M21,150V112Q21,94 38,84Q55,94 55,112V150" class="a2"/>
+<path d="M65,150V112Q65,94 82,84Q99,94 99,112V150" class="a2"/>
+<path d="M60,78V150" class="a2"/>
+</svg>
+</div>
+</header>
+<div class="chain" aria-hidden="true"></div>
+<main>
+<ul class="blocks">
+<li><span class="no"><small>BLOCK</small>07</span><a href="articles/wal.html">WALとは？</a><time>2026-11-25</time><p>Write-Ahead Loggingの仕組み，障害復旧，書き込み性能，Checkpointを図解する．</p></li>
+<li><span class="no"><small>BLOCK</small>06</span><a href="articles/parquet.html">Parquetとは？</a><time>2026-11-25</time><p>Apache Parquetの列指向の保存構造，CSVとの違い，Row Group，Column Chunk，Page，Pythonでの利用方法を図解する．</p></li>
+<li><span class="no"><small>BLOCK</small>05</span><a href="articles/parquet-compression.html">Parquetの圧縮アルゴリズムとは？</a><time>2026-11-25</time><p>Parquetの符号化と圧縮コーデックの仕組みを図解し，アルゴリズムごとの特徴を比較する．</p></li>
+<li><span class="no"><small>BLOCK</small>04</span><a href="articles/aggregator.html">DEX Aggregatorとは？</a><time>2026-11-25</time><p>DEX Aggregatorの経路探索と1inch，ParaSwap，KyberSwap，0x，MetaMask Swapの違いを図解する．</p></li>
+<li><span class="no"><small>BLOCK</small>03</span><a href="articles/row-column-oriented-db.html">行指向・列指向DBとは？</a><time>2026-11-24</time><p>行指向と列指向のデータベースの違い，保存構造，OLTP・OLAP，BigQueryやParquetとの関係を図解する．</p></li>
+<li><span class="no"><small>BLOCK</small>02</span><a href="articles/permit2.html">Permit2とは？</a><time>2026-11-24</time><p>Approve，Permit（EIP-2612），Permit2の違いと権限管理の仕組みを図解する．</p></li>
+<li><span class="no"><small>BLOCK</small>01</span><a href="articles/create2.html">CREATE2とは？</a><time>2026-11-24</time><p>CREATEとCREATE2の違い，アドレスの導出，Uniswap V2やCounterfactual Deploymentを図解する．</p></li>
 </ul>
 <div class="note">
 <h2>留意事項</h2>
 <ul>
-<li>これは筆者のメモであり，内容の正確性を保証しているわけではありません．<li>
+<li>これは筆者のメモであり，内容の正確性を保証しているわけではありません．</li>
 <li>予告なく内容を変更したり，公開をやめたりする場合があります．</li>
-<li>誤りや不備があれば <a href="https://github.com/tunapeanuts/tunapeanuts.github.io/issues/new"> こちら </a> で報告いただけると喜びます．</li>
+<li>誤りや不備があれば <a href="https://github.com/tunapeanuts/tunapeanuts.github.io/issues/new">こちら</a> で報告いただけると喜びます．</li>
 </ul>
 </div>
+</main>
+<footer>◆ &nbsp;TIPS&nbsp; ◆</footer>
 </body></html>
