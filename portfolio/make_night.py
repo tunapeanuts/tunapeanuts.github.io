@@ -2,6 +2,7 @@
 """ダークモード用の夜景 *-night.svg を，昼の mont.svg / venice.svg / chambord.svg から作る。
 建物を暗い色にし，窓の明かりをともす（7割ほど，黄色く滲ませる）。空に星を瞬かせ，
 モンサンミッシェルの太陽は三日月に替えて水面に月明かりの筋を引く。
+船の人はランタンを持ち（光が船の影を浮かばせ，水面に映る），飛ぶ鳥は水辺の灯の下で休ませる。
 昼の SVG を作り直したら，このスクリプトも実行する。"""
 import random
 import re
@@ -14,7 +15,76 @@ COLORS = {"#6f6c66": "#4d4b47", "#33312d": "#262523", "#b2afa7": "#77746d", "#a5
           "#3f3d39": "#2c2b28", "#65625d": "#46443f", "#857f77": "#5a5751"}
 EXTRA_STYLE = ".tw{animation:tw 3.8s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}\n"
 DEFS = ('<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4" result="b"/>'
-        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>\n')
+        '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>\n'
+        f'<radialGradient id="lamp"><stop offset="0" stop-color="{LIT}" stop-opacity=".6"/>'
+        f'<stop offset=".45" stop-color="{LIT}" stop-opacity=".16"/><stop offset="1" stop-color="{LIT}" stop-opacity="0"/></radialGradient>\n')
+GULL = "#b3b0a6"   # 灯に照らされたカモメ
+BOAT = "#57534b"   # 夜の船・白鳥・杭（地に沈まないよう建物と同じくらいの明るさ）
+
+
+def lantern(x, y, r=40):
+    """ランタン：暈，笠，光る火袋。(x, y) は火袋の中心。"""
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#lamp)"/>'
+            f'<path d="M{x-3},{y-4}h6l-3,-3z" fill="#33312d"/>'
+            f'<rect x="{x-2.2}" y="{y-3.5}" width="4.4" height="6.5" rx="1" fill="{LIT}" filter="url(#glow)"/>')
+
+
+def ripple(x, y, n=4):
+    """水面に映るランタンの光：下へ行くほど短く淡い横筋。"""
+    return "".join(f'<path d="M{x-(6-i*1.2):.1f},{y+i*6+i*i}h{12-i*2.4:.1f}" stroke="{LIT}" stroke-width="1.3" '
+                   f'stroke-linecap="round" opacity="{.6-i*.12:.2f}"/>' for i in range(n))
+
+
+def held(hx, hy, lx, ly, water):
+    """手 (hx, hy) から棒を伸ばして吊ったランタンと，その映り込み。"""
+    return (f'<path d="M{hx},{hy}L{lx},{ly-9}" stroke="#33312d" stroke-width="1.3" stroke-linecap="round"/>'
+            f'<path d="M{lx},{ly-9}v3" stroke="#33312d" stroke-width=".8"/>' + lantern(lx, ly) + ripple(lx, water))
+
+
+def gull(x, y, d=1):
+    """羽を畳んで休むカモメ。d=1 で右向き。(x, y) は足元。"""
+    return (f'<ellipse cx="{x}" cy="{y-3.2}" rx="5.6" ry="3"/><circle cx="{x+4.4*d}" cy="{y-6.8}" r="2.3"/>'
+            f'<path d="M{x-5*d},{y-4}l{-3.5*d},-1.6l{1.2*d},3.4z"/><path d="M{x+6.4*d},{y-7}l{2.2*d},.6l{-2.2*d},.6z" fill="#c9a24a"/>')
+
+
+def lamppost(x, ground, h, water, birds):
+    """水辺の街灯と，その下で休むカモメ（birds は (x, y, 向き) の並び）。"""
+    top = ground - h
+    return ('<g>'
+            f'<path d="M{x},{ground}V{top}M{x-4},{ground}h8M{x},{top}c0,-5 6,-6 8,-3" fill="none" stroke="#33312d" stroke-width="1.8"/>'
+            + lantern(x + 8, top + 3, r=34) + ripple(x + 8, water, 5)
+            + f'<g fill="{GULL}">' + "".join(gull(*b) for b in birds) + '</g></g>\n')
+
+
+# 船に足す明かり：(昼の SVG の目印の文字列, 目印の直前に入れる要素)
+BOATS = {
+    "mont": [  # 帆船：舳先に立つ人がランタンを差し出す
+        ('</g></g>\n</svg>', '<circle cx="1020" cy="433" r="3"/><rect x="1017" y="436" width="6" height="10"/>'
+         + held(1019, 439, 1004, 433, 460))],
+    "venice": [
+        # ゴンドラ：漕ぎ手が後ろ手にランタンを提げる
+        ('</g></g><g class="go-left">', held(248, 446, 234, 444, 482)),
+        # 水上タクシー：前の客がランタンを掲げる
+        ('<circle cx="828" cy="468" r="3.4"/>', held(813, 476, 800, 468, 510)),
+        # 水上バス：船室の窓
+        ('</g><g class="go-right">', "".join(f'<rect x="{x}" y="420" width="3" height="3" fill="{LIT}" filter="url(#glow)"/>' for x in (575, 581, 587, 593))
+         + f'<circle cx="584" cy="421" r="18" fill="url(#lamp)"/>' + ripple(584, 436, 3)),
+        # 沖のボート：船室の灯と船首灯
+        ('<rect x="940" y="440" width="12" height="6"/>', f'<circle cx="946" cy="442" r="12" fill="url(#lamp)"/>'
+         f'<rect x="942" y="441" width="8" height="3" fill="{LIT}" filter="url(#glow)"/>'),
+        ('<path d="M1050,442h40c-3,5 -8,7 -14,7h-16c-5,0 -8,-3 -10,-7z"/>', f'<circle cx="1053" cy="439" r="10" fill="url(#lamp)"/>'
+         f'<circle cx="1053" cy="439" r="1.6" fill="{LIT}" filter="url(#glow)"/>'),
+    ],
+    "chambord": [  # 小舟：漕ぎ手の脇に立てたランタン
+        ('<path d="M820,466L800,480M840,466L862,480"', held(834, 463, 848, 453, 486)),
+    ],
+}
+# 水辺の街灯と休む鳥
+LAMPS = {
+    "mont": lamppost(1150, 431, 40, 440, [(1136, 431, 1), (1166, 431, -1), (1176, 431, -1)]),
+    "venice": lamppost(1125, 404, 26, 440, [(1114, 404, 1), (1136, 404, -1)]),
+    "chambord": lamppost(548, 431, 38, 440, [(534, 431, 1), (566, 431, -1)]),
+}
 
 
 def split_lights(d, rnd):
@@ -57,6 +127,16 @@ def night(name, avoid, n_stars, extra=None):
     s = re.sub(r'<g fill="#f6f5f1">(.*?)</g>', group, s, flags=re.S)
     # 残りの白（控え壁の溝，杭の縞）は夜の地に沈める
     s = s.replace('stroke="#f6f5f1"', f'stroke="{UNLIT}"').replace('fill="#f6f5f1"', 'fill="#8a877f"')
+    # 船の明かり（色を夜に替える前に，昼の SVG の文字列を目印にして入れる）
+    for anchor, add in BOATS[name]:
+        assert s.count(anchor) == 1, f"{name}: 目印が一つに決まらない {anchor}"
+        s = s.replace(anchor, add + anchor)
+    # 船・白鳥・杭を夜の地から浮かせる
+    s = re.sub(r'<g class="go-[a-z]+">.*?</g></g>', lambda m: m.group(0).replace("#33312d", BOAT), s)
+    s = re.sub(r'<g fill="#33312d"><rect x="352".*', lambda m: m.group(0).replace("#33312d", BOAT), s)
+    # 飛ぶ鳥は消し，水辺の灯の下で休ませる
+    s = re.sub(r'<g class="flock2?"[^>]*>.*?</g>', '', s)
+    s = s.replace("</svg>", LAMPS[name] + "</svg>")
     for a, b in COLORS.items():
         s = s.replace(a, b)
     if extra:
