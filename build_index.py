@@ -104,6 +104,8 @@ time{font:400 .8rem var(--font);letter-spacing:.08em;color:var(--mute);white-spa
 .note li::marker{color:var(--gold);font-size:.7em}
 footer{max-width:760px;margin:0 auto;padding:30px 24px 48px;text-align:center;font:500 .72rem var(--font);
   letter-spacing:.3em;color:var(--mute)}
+footer a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--gold)}
+footer a:hover{color:var(--wine)}
 
 @media(max-width:560px){
   .blocks li{grid-template-columns:44px 1fr;padding:10px 12px 10px 8px;column-gap:10px}
@@ -130,7 +132,7 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 48px;text-align:center;fo
 </ul>
 </div>
 </main>
-<footer>TIPS</footer>
+<footer><a href="portfolio/">Portfolio</a></footer>
 </body></html>
 """
 
