@@ -8,6 +8,9 @@ from scene_anim import STYLE, flock
 
 B, D, L, W = "#6f6c66", "#33312d", "#b2afa7", "#f6f5f1"
 WATER = 431
+# 城は x=178–1022 で描き，水面を基準に縮めて右へ寄せる（他の二場面と大きさと位置を揃える）
+S, CX = .72, 830
+PLACE = f"translate({CX - 600 * S:.1f},{WATER - WATER * S:.2f}) scale({S})"
 body, shade, light, win = [], [], [], []
 
 
@@ -33,10 +36,10 @@ def round_tower(x, w, top, apex, lantern=True):
 
 # ── 両岸の木立（淡く）──
 trees = []
-for cx, cy, r in ((30, 408, 34), (80, 396, 42), (140, 404, 34),
-                  (1060, 404, 34), (1120, 396, 42), (1176, 408, 34)):
+for cx, cy, r in ((440, 412, 24), (476, 404, 30), (514, 410, 24),
+                  (1146, 410, 24), (1180, 402, 30)):
     trees.append(f'<circle cx="{cx}" cy="{cy}" r="{r}"/>')
-trees.append('<rect x="0" y="410" width="175" height="21"/><rect x="1025" y="410" width="175" height="21"/>')
+trees.append('<rect x="416" y="414" width="120" height="17"/><rect x="1122" y="414" width="78" height="17"/>')
 
 # ── 翼棟：低い2層の長い館と屋根，屋根窓 ──
 body.append('<rect x="210" y="332" width="780" height="99"/>')
@@ -96,18 +99,18 @@ round_tower(414, 60, 232, 170)
 round_tower(726, 60, 232, 170)
 
 # ── 水上：白鳥，小舟，海鳥 ──
-swans = ('<g class="go-right"><g class="bob" fill="#33312d">'
+swans = ('<g class="go-right"><g class="bob" fill="#33312d" transform="translate(140,0)">'
          '<path d="M300,456c6,-6 22,-6 30,0c-6,5 -22,6 -30,0z"/><path d="M326,455c2,-8 0,-14 -4,-16c3,-1 6,0 7,3" fill="none" stroke="#33312d" stroke-width="2.4" stroke-linecap="round"/>'
          '<path d="M344,462c5,-5 18,-5 24,0c-5,4 -18,5 -24,0z"/><path d="M364,461c2,-6 0,-11 -3,-13c2,-1 5,0 6,2" fill="none" stroke="#33312d" stroke-width="2" stroke-linecap="round"/>'
          '</g></g>')
-rowboat = ('<g class="go-slow"><g class="bob2" fill="#33312d">'
+rowboat = ('<g class="go-slow"><g class="bob2" fill="#33312d" transform="translate(180,4)">'
            '<path d="M800,470h56c-4,7 -12,10 -22,10h-14c-9,0 -16,-4 -20,-10z"/>'
            '<circle cx="830" cy="458" r="3.4"/><rect x="827" y="461" width="7" height="10"/>'
            '<path d="M820,466L800,480M840,466L862,480" stroke="#33312d" stroke-width="1.6"/></g></g>')
 ripples = ('<g class="shimmer"><path d="M60,470H220M420,490H600M700,520H900M980,470H1150M200,560H420M760,580H980" '
            'fill="none" stroke="#6f6c66" stroke-width="1" stroke-linecap="round" opacity=".45"/></g>')
-birds = (flock([(880, 140, 1.0, 0), (932, 162, .8, -.5), (848, 180, .7, -.9)])
-         + flock([(300, 160, .9, -.3), (344, 180, .7, -1.1)], cls="flock2"))
+birds = (flock([(1010, 150, 1.0, 0), (1060, 172, .8, -.5), (978, 188, .7, -.9)])
+         + flock([(420, 200, .9, -.3), (462, 220, .7, -1.1)], cls="flock2"))
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <!-- シャンボール城と運河。make_chambord.py で生成 -->
@@ -118,10 +121,12 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <mask id="refl"><rect x="0" y="{WATER}" width="1200" height="{600-WATER}" fill="url(#fade)"/></mask>
 <g id="c">
 <g fill="{B}" opacity=".55">{"".join(trees)}</g>
+<g transform="{PLACE}">
 <g fill="{B}">{"".join(body)}</g>
 <g fill="{D}">{"".join(shade)}</g>
 <g>{"".join(light)}</g>
 <path fill="{W}" d="{"".join(win)}"/>
+</g>
 </g>
 </defs>
 <use href="#c"/>

@@ -89,4 +89,4 @@ def moon(s):
 
 night("mont", avoid=[(560, 640, 0), (700, 980, 40)], n_stars=34, extra=moon)
 night("venice", avoid=[(860, 1200, 150)], n_stars=30)
-night("chambord", avoid=[(560, 640, 70), (380, 820, 140)], n_stars=30)
+night("chambord", avoid=[(800, 860, 170), (510, 1150, 205)], n_stars=30)
