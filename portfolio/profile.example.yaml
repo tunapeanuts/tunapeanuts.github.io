@@ -1,3 +1,6 @@
+# ポートフォリオの内容の見本。profile.yaml にコピーして自分の内容を書く
+# （cp profile.example.yaml profile.yaml）。profile.yaml は git に載せない（.gitignore）。
+#
 # ポートフォリオの内容（名前・実績・プロジェクト）。
 # 編集したら portfolio/ で `python3 build_portfolio.py` を実行すると，
 # index.html（日本語）と en/index.html（英語）が作り直される。

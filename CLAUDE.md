@@ -12,4 +12,4 @@
 - 新しい記事は上記の読点・体裁を適用して仕上げる．
 
 # ポートフォリオ
-- `portfolio/index.html` と `portfolio/en/index.html` は生成物．名前・実績・プロジェクトは `portfolio/profile.yaml`，デザインは `portfolio/template.html` を直し，`portfolio/` で `python3 build_portfolio.py` を実行する．
+- `portfolio/index.html` と `portfolio/en/index.html` は生成物．名前・実績・プロジェクトは `portfolio/profile.yaml`（git に載せない．見本は `profile.example.yaml`），デザインは `portfolio/template.html` を直し，`portfolio/` で `python3 build_portfolio.py` を実行する．

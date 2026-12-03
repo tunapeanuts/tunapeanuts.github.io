@@ -4,6 +4,9 @@
 
     python3 build_portfolio.py
 
+profile.yaml は git に載せない（.gitignore）。初めて使うときは見本から作る：
+    cp profile.example.yaml profile.yaml
+
 PyYAML が必要（pip install pyyaml）。"""
 import html
 import re
@@ -156,7 +159,11 @@ def main_html(data, lang):
 
 
 def build():
-    data = yaml.safe_load((HERE / "profile.yaml").read_text(encoding="utf-8"))
+    src = HERE / "profile.yaml"
+    if not src.exists():
+        # 見本で黙って作り直すと，公開中のページの名前や実績が仮の値に戻ってしまうので止める
+        sys.exit("profile.yaml がない：cp profile.example.yaml profile.yaml で見本から作り，自分の内容を書く")
+    data = yaml.safe_load(src.read_text(encoding="utf-8"))
     check(data)
     template = (HERE / "template.html").read_text(encoding="utf-8")
     template = re.sub(r'<!-- ポートフォリオの雛形。.*?-->\n', '', template, count=1)
