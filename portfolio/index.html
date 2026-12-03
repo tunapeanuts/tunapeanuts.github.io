@@ -2,6 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[名前] | Portfolio</title><meta name="description" content="[名前]のポートフォリオ．"><style>
 *{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+/* 背景下部に淡いモンサンミッシェル（画面に固定） */
+body::before{content:"";position:fixed;left:50%;bottom:0;z-index:-1;pointer-events:none;
+  width:min(1200px,140vw);aspect-ratio:2/1;transform:translateX(-50%);
+  background:url(mont.svg) center bottom/contain no-repeat;opacity:.12}
+@media print{body::before{display:none}}
 a{color:#254d77;text-underline-offset:3px}
 a:hover{color:#111}
 .top,main,footer{max-width:720px;margin:0 auto;padding-inline:24px}
