@@ -43,7 +43,7 @@ a:hover{color:var(--link-h)}
 .top .theme:hover{color:var(--slate)}
 .top .theme svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .theme[aria-pressed=true] .moon,.theme[aria-pressed=false] .sun{display:none}
-main{padding-bottom:max(56px,45vh)}  
+main{padding-bottom:max(56px,45vh)}  /* 最後の場面が画面の中ほどまで上がれるように */
 .intro{padding:56px 0 8px}
 h1{margin:0;font-size:2.3rem;font-weight:900;line-height:1.2;letter-spacing:.02em}
 .aff{margin:.35em 0 1.1em;color:var(--muted)}
@@ -59,6 +59,13 @@ h3{font-size:.95rem;margin:1.6em 0 .4em}
 .items li{margin:.75em 0;line-height:1.6}
 .items b{display:block;font-weight:600}
 .items span{display:block;color:var(--muted);font-size:.86rem}
+/* 実績：自分の名前，受賞や査読の印，DOI などのリンク */
+.items .me{font-style:normal;font-weight:600;color:var(--slate)}
+.items .tag{display:inline-block;margin-left:.6em;padding:0 .5em;border:1px solid var(--stone2);font-size:.7rem;font-weight:500;color:var(--muted);letter-spacing:.04em;vertical-align:.12em}
+.items .tag.award{border-color:var(--stone);color:var(--slate)}
+.items .links{display:flex;flex-wrap:wrap;gap:0 14px;font-size:.78rem;letter-spacing:.03em}
+.items .links a{color:var(--muted);text-decoration-color:var(--stone2)}
+.items .links a:hover{color:var(--slate)}
 footer{padding-top:22px;padding-bottom:40px;font-size:.85rem;color:var(--muted)}
 footer ul{list-style:none;margin:0 0 1em;padding:0;display:flex;justify-content:center;gap:22px}
 footer a{color:var(--muted)}
@@ -83,22 +90,22 @@ footer a{color:var(--muted)}
 </div>
 <h3>International Conferences</h3>
 <ul class="items">
-<li><b>[Paper title]</b><span>[Author 1], [Author 2]. [Conference], [Year].</span></li>
+<li><b>[Paper title]<span class="tag">Refereed</span></b><span><em class="me">[My Name]</em>, [Author 2]. [Conference], pp. 1–10, [City, Country], Mar. 2026.</span><span class="links"><a href="https://doi.org/[10.xxxx/xxxxx]">DOI</a><a href="[PDF の URL]">PDF</a></span></li>
 </ul>
 <h3>Domestic Conferences</h3>
 <ul class="items">
-<li><b>[Presentation title]</b><span>[Author 1], [Author 2]. [Venue], [Month Year].</span></li>
-<li><b>[Presentation title]</b><span>[Author 1], [Author 2]. [Venue], [Month Year].</span></li>
+<li><b>[Presentation title]<span class="tag award">[Award]</span></b><span><em class="me">[My Name]</em>, [Author 2]. [Venue], Feb. 2026.</span><span class="links"><a href="[スライドの URL]">Slides</a></span></li>
+<li><b>[Presentation title]</b><span><em class="me">[My Name]</em>, [Author 2]. [Venue], Sep. 2025.</span></li>
 </ul>
 <h3>Articles</h3>
 <ul class="items">
-<li><b>[Article title]</b><span>[Publisher], [Month Year].</span></li>
+<li><b>[Article title]</b><span>[Publisher], Dec. 2025.</span><span class="links"><a href="[記事の URL]">Link</a></span></li>
 </ul>
 
 <h2><span class="scene venice" aria-hidden="true" data-op=".26"></span><span class="num">02</span>Projects<small>Works</small></h2>
 <ul class="items">
-<li><b>[Project 1]</b><span>[One-line summary.] [GitHub URL]</span></li>
-<li><b>[Project 2]</b><span>[One-line summary.] [GitHub URL]</span></li>
+<li><b><a href="[GitHub の URL]">[Project 1]</a></b><span>[One-line summary.]</span></li>
+<li><b><a href="[GitHub の URL]">[Project 2]</a></b><span>[One-line summary.]</span></li>
 </ul>
 
 <h2><span class="scene chambord" aria-hidden="true" data-op=".26"></span><span class="num">03</span>Tips<small>Notes</small></h2>

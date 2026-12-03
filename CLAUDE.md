@@ -10,3 +10,6 @@
 - フッターは次の定型文にする: 本記事は筆者の理解に基づく整理であり，内容の正確性を保証するものではない．実装の詳細は参考資料や公式ドキュメントで確認してほしい．
 - 記事の装飾は共通の `articles/theme.css` で行う．新しい記事も `</style>` の直後に `<link rel="stylesheet" href="theme.css">` を入れる．
 - 新しい記事は上記の読点・体裁を適用して仕上げる．
+
+# ポートフォリオ
+- `portfolio/index.html` と `portfolio/en/index.html` は生成物．名前・実績・プロジェクトは `portfolio/profile.yaml`，デザインは `portfolio/template.html` を直し，`portfolio/` で `python3 build_portfolio.py` を実行する．

@@ -1,0 +1,96 @@
+# ポートフォリオの内容（名前・実績・プロジェクト）。
+# 編集したら portfolio/ で `python3 build_portfolio.py` を実行すると，
+# index.html（日本語）と en/index.html（英語）が作り直される。
+#
+# 書き方の約束
+# - 日英で変える項目は {ja: …, en: …} と書く。片方だけ書けば両方のページでそれを使う。
+# - 日英で同じ項目（英語の論文タイトル，人名，URL など）は文字列をそのまま書いてよい。
+# - HTML のタグは使えない（そのまま文字として表示される）。
+
+profile:
+  handle: tunapeanuts                 # ヘッダーと著作権表示に出す名前（GitHub の名前）
+  github: https://github.com/tunapeanuts
+  name: {ja: "[名前]", en: "[Name]"}
+  affiliation: {ja: "[所属]・[学年や職位]", en: "[Position], [Affiliation]"}
+  intro: {ja: "[一文で自己紹介を書く]．", en: "[One-sentence introduction.]"}
+  focus: {ja: "[一行で書く]", en: "[One line]"}
+  interests:
+    ja: ["[キーワード1]", "[キーワード2]", "[キーワード3]"]
+    en: ["[Keyword 1]", "[Keyword 2]", "[Keyword 3]"]
+  # 著者一覧の中でこの表記に一致する名前を太字にする（日本語と英語の表記を両方書く）
+  me: ["[自分の名前]", "[My Name]"]
+
+# 実績の分類。上から順に並ぶ。実績が一件もない分類は表示しない。
+categories:
+  - key: international
+    label: {ja: 国際会議, en: International Conferences}
+  - key: journal
+    label: {ja: 論文誌, en: Journal Papers}
+  - key: domestic
+    label: {ja: 国内会議, en: Domestic Conferences}
+  - key: article
+    label: {ja: 記事・解説, en: Articles}
+
+# 実績。各分類の中で新しい順（year, month の降順）に並べ替えて表示する。
+# 使える項目（category と title 以外は省略できる）
+#   category  上の categories の key
+#   title     題目。日本語の題目に英訳を添えるなら {ja: …, en: …}
+#   authors   著者の並び（発表順）。日英で表記を変えるなら {ja: [...], en: [...]}
+#   venue     会議名・論文誌名・掲載先
+#   volume, number, pages   巻・号・ページ（pages は "12--19" のように書く）
+#   year, month             発表の年と月
+#   location  開催地
+#   refereed  査読ありなら true
+#   award     受賞名
+#   note      その他の補足（「招待講演」など）
+#   doi       DOI（"10.xxxx/…" の形。https://doi.org/ は付けなくてよい）
+#   url, pdf, slides, code  論文ページ，PDF，スライド，コードへのリンク
+publications:
+  - category: international
+    title: "[Paper title]"
+    authors: ["[My Name]", "[Author 2]"]
+    venue: "[Conference]"
+    pages: "1--10"
+    year: 2026
+    month: 3
+    location: "[City, Country]"
+    refereed: true
+    doi: "[10.xxxx/xxxxx]"
+    pdf: "[PDF の URL]"
+
+  - category: domestic
+    title: {ja: "[発表タイトル]", en: "[Presentation title]"}
+    authors: {ja: ["[自分の名前]", "[著者2]"], en: ["[My Name]", "[Author 2]"]}
+    venue: {ja: "[学会名]", en: "[Venue]"}
+    year: 2026
+    month: 2
+    award: {ja: "[受賞名]", en: "[Award]"}
+    slides: "[スライドの URL]"
+
+  - category: domestic
+    title: {ja: "[発表タイトル]", en: "[Presentation title]"}
+    authors: {ja: ["[自分の名前]", "[著者2]"], en: ["[My Name]", "[Author 2]"]}
+    venue: {ja: "[学会名]", en: "[Venue]"}
+    year: 2025
+    month: 9
+
+  - category: article
+    title: {ja: "[記事タイトル]", en: "[Article title]"}
+    venue: {ja: "[掲載先]", en: "[Publisher]"}
+    year: 2025
+    month: 12
+    url: "[記事の URL]"
+
+# プロジェクト。書いた順に並ぶ。
+projects:
+  - name: {ja: "[プロジェクト名1]", en: "[Project 1]"}
+    description: {ja: "[概要を一行で]．", en: "[One-line summary.]"}
+    url: "[GitHub の URL]"
+  - name: {ja: "[プロジェクト名2]", en: "[Project 2]"}
+    description: {ja: "[概要を一行で]．", en: "[One-line summary.]"}
+    url: "[GitHub の URL]"
+
+# 「03 Tips」の紹介文
+tips:
+  ja: ブロックチェーンとデータ基盤について，調べたことを図解つきでまとめている．
+  en: Illustrated notes on blockchain and data infrastructure (in Japanese).
