@@ -1,6 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <!-- モンサンミッシェル：岩山，城壁と塔，家並み，北斜面の木立，修道院（窓，控え壁），尖塔と大天使像。
      背後に同心円の太陽，雲，海鳥。下に水面の映り込みと波 -->
+<style>
+.bird{transform-box:fill-box;transform-origin:center;animation:flap 1.5s ease-in-out infinite}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.3)}}
+.flock{animation:wander 24s ease-in-out infinite alternate}
+@keyframes wander{to{transform:translate(-46px,-10px)}}
+.flock2{animation:wander2 30s ease-in-out infinite alternate}
+@keyframes wander2{to{transform:translate(40px,-6px)}}
+.bob{animation:bob 4s ease-in-out infinite}
+.bob2{animation:bob 5.5s ease-in-out -2s infinite}
+@keyframes bob{50%{transform:translateY(1.8px)}}
+.shimmer{animation:shimmer 10s ease-in-out infinite}
+@keyframes shimmer{50%{transform:translateX(14px)}}
+.go-left{animation:goleft 28s linear -11s infinite}
+@keyframes goleft{0%{transform:translate(80px,18px);opacity:0}12%,88%{opacity:1}100%{transform:translate(-80px,-18px);opacity:0}}
+.go-right{animation:goright 36s linear -15s infinite}
+@keyframes goright{0%{transform:translate(-50px,2px);opacity:0}12%,88%{opacity:1}100%{transform:translate(60px,-4px);opacity:0}}
+.go-slow{animation:goslow 44s linear -20s infinite}
+@keyframes goslow{0%{transform:translate(40px,0);opacity:0}10%,90%{opacity:1}100%{transform:translate(-60px,0);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
@@ -64,7 +84,7 @@
 <circle cx="840" cy="170" r="78" opacity=".55"/>
 <circle cx="840" cy="170" r="96" opacity=".3"/>
 <path d="M700,120C740,112 780,118 812,114M870,118C910,110 960,116 1010,110M180,150C240,140 300,148 360,140M260,176C300,170 340,174 380,170M900,232C950,226 1000,230 1060,224" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
-<path d="M330,90q8,-7 14,0q6,-7 14,0M372,108q6,-5 10,0q4,-5 10,0M300,120q5,-4 9,0q4,-4 9,0M960,70q7,-6 12,0q5,-6 12,0M1000,92q5,-4 9,0q4,-4 9,0" stroke-width="1.5" stroke-linecap="round"/>
+
 </g>
 <use href="#m"/>
 <g mask="url(#refl)"><use href="#m" transform="translate(0,860) scale(1,-1)"/></g>
@@ -73,4 +93,6 @@
 <path d="M880,433H1200" stroke-width="3"/>
 <path d="M120,452H330M520,470H760M860,458H1080M260,490H420M640,505H900M60,520H200M980,530H1140" stroke-width="1" opacity=".5"/>
 </g>
+<g class="flock" fill="none" stroke="#6f6c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="bird" style="animation-delay:0s" d="M310.0,96q10.0,-10.0 20.0,0q10.0,-10.0 20.0,0"/><path class="bird" style="animation-delay:-0.6s" d="M368.0,118q8.0,-8.0 16.0,0q8.0,-8.0 16.0,0"/><path class="bird" style="animation-delay:-1.0s" d="M286.0,136q7.0,-7.0 14.0,0q7.0,-7.0 14.0,0"/></g><g class="flock2" fill="none" stroke="#6f6c66" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="bird" style="animation-delay:-0.3s" d="M942.0,70q9.0,-9.0 18.0,0q9.0,-9.0 18.0,0"/><path class="bird" style="animation-delay:-0.9s" d="M992.0,92q7.0,-7.0 14.0,0q7.0,-7.0 14.0,0"/></g>
+<g class="go-slow"><g class="bob" fill="#33312d"><path d="M1010,446h52c-4,7 -11,10 -20,10h-16c-8,0 -13,-4 -16,-10z"/><path d="M1036,444V398L1060,440Z"/><path d="M1033,444V408L1014,440Z" opacity=".75"/><path d="M1036,398v-6" stroke="#33312d" stroke-width="1.4"/></g></g>
 </svg>

@@ -3,6 +3,7 @@
 水面は mont.svg と同じ y=431（viewBox 1200×600）。光は右から当たる。
 構図：右に聖堂と運河沿いの館，中央にリアルト橋。手前の舟は橋へ向かう。"""
 from pathlib import Path
+from scene_anim import STYLE, flock
 
 B, D, L, W = "#6f6c66", "#33312d", "#b2afa7", "#f6f5f1"  # 基本，影，明部，窓（地の色）
 WATER = 431
@@ -98,36 +99,39 @@ bshade.append(f'<rect x="562" y="{top-36:.1f}" width="12" height="36"/>')
 blight.append(f'<path d="M{P0[0]},{P0[1]-1}Q{P1[0]},{P1[1]-1} {P2[0]},{P2[1]-1}" fill="none" stroke="{L}" stroke-width="1.2"/>')
 bshade.append('<path d="M440,431Q585,358 730,431" fill="none" stroke="#33312d" stroke-width="5"/>')
 
-# ── 水上（映り込みの上に描く）：杭，橋へ向かう舟 ──
-boats = []
+# ── 水上（映り込みの上に描く）：杭，橋へ向かう舟，海鳥。動きは scene_anim.STYLE ──
+poles = []
 for px, h in ((352, 40), (370, 46), (800, 36), (822, 36), (1112, 34), (1134, 34)):
-    boats.append(f'<rect x="{px}" y="404" width="4" height="{h}"/>')
+    poles.append(f'<rect x="{px}" y="404" width="4" height="{h}"/>')
     for k in range(3):
-        boats.append(f'<rect x="{px}" y="{410+k*12}" width="4" height="5" fill="{W}"/>')
-# 橋の下をくぐる水上バス（遠ざかる）
-boats.append('<rect x="566" y="424" width="36" height="7"/><rect x="571" y="419" width="26" height="5"/>')
+        poles.append(f'<rect x="{px}" y="{410+k*12}" width="4" height="5" fill="{W}"/>')
+# 橋の下をくぐって遠ざかる水上バス
+vaporetto = '<g class="bob"><rect x="566" y="424" width="36" height="7"/><rect x="571" y="419" width="26" height="5"/></g>'
 # 左から橋へ向かうゴンドラ（舳先を右へ）と漕ぎ手
-boats.append('<path d="M236,458C250,470 300,474 352,468C346,474 334,478 318,478H262C248,476 240,468 236,458Z"/>'
-             '<path d="M250,464V442" stroke="#33312d" stroke-width="3" stroke-linecap="round"/>'
-             '<circle cx="250" cy="437" r="3.5"/><path d="M254,448L280,486" stroke="#33312d" stroke-width="1.6"/>')
+gondola = ('<g class="go-right"><g class="bob2">'
+           '<path d="M236,458C250,470 300,474 352,468C346,474 334,478 318,478H262C248,476 240,468 236,458Z"/>'
+           '<path d="M250,464V442" stroke="#33312d" stroke-width="3" stroke-linecap="round"/>'
+           '<circle cx="250" cy="437" r="3.5"/><path d="M254,448L280,486" stroke="#33312d" stroke-width="1.6"/></g></g>')
 # 手前右から橋へ向かう水上タクシー（舳先を左上へ）と引き波
-taxi = ('<g transform="rotate(6 760 494)">'
+taxi = ('<g class="go-left"><g class="bob"><g transform="rotate(6 760 494)">'
         '<path d="M690,486H860V506H744C720,504 700,497 690,486Z"/>'
         '<rect x="726" y="473" width="74" height="13"/><path d="M726,473h74l-4,-5h-64z"/>'
         '<circle cx="814" cy="470" r="3.4"/><rect x="811" y="473" width="7" height="13"/>'
         '<circle cx="828" cy="468" r="3.4"/><rect x="825" y="471" width="7" height="15"/>'
-        '<circle cx="842" cy="471" r="3.4"/><rect x="839" y="474" width="7" height="12"/></g>')
-boats.append(taxi)
-wake = ('<path d="M860,506C930,520 1030,540 1180,566M858,516C930,540 1000,566 1080,598" '
-        'fill="none" stroke="#b2afa7" stroke-width="1.4" stroke-linecap="round"/>')
-# 聖堂前のモーターボート
-boats.append('<path d="M1050,442h40c-3,5 -8,7 -14,7h-16c-5,0 -8,-3 -10,-7z"/>'
-             '<path d="M930,446h34c-3,5 -7,7 -12,7h-14c-4,0 -7,-3 -8,-7z"/><rect x="940" y="440" width="12" height="6"/>')
-ripples = ('<path d="M40,520H220M420,470H540M480,540H640M60,575H300M960,505H1160" '
-           'fill="none" stroke="#6f6c66" stroke-width="1" stroke-linecap="round" opacity=".45"/>')
+        '<circle cx="842" cy="471" r="3.4"/><rect x="839" y="474" width="7" height="12"/></g></g>'
+        '<path d="M860,506C930,520 1030,540 1180,566M858,516C930,540 1000,566 1080,598" '
+        'fill="none" stroke="#b2afa7" stroke-width="1.4" stroke-linecap="round"/></g>')
+# 聖堂前のモーターボート（揺れるだけ）
+motor = ('<g class="bob2"><path d="M1050,442h40c-3,5 -8,7 -14,7h-16c-5,0 -8,-3 -10,-7z"/></g>'
+         '<g class="bob"><path d="M930,446h34c-3,5 -7,7 -12,7h-14c-4,0 -7,-3 -8,-7z"/><rect x="940" y="440" width="12" height="6"/></g>')
+ripples = ('<g class="shimmer"><path d="M40,520H220M420,470H540M480,540H640M60,575H300M960,505H1160" '
+           'fill="none" stroke="#6f6c66" stroke-width="1" stroke-linecap="round" opacity=".45"/></g>')
+birds = (flock([(330, 150, 1.0, 0), (380, 176, .8, -.5), (300, 196, .7, -.9)])
+         + flock([(560, 120, .9, -.3), (604, 140, .7, -1.1)], cls="flock2"))
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <!-- ヴェネツィア：サンタ・マリア・デッラ・サルーテ聖堂とリアルト橋。make_venice.py で生成 -->
+{STYLE}
 <defs>
 <linearGradient id="dome" x1="0" x2="1"><stop offset="0" stop-color="#3f3d39"/><stop offset=".55" stop-color="#6f6c66"/><stop offset="1" stop-color="#a5a29a"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -150,8 +154,8 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
 <g mask="url(#refl)"><use href="#v" transform="translate(0,{2*WATER}) scale(1,-1)"/></g>
 <path d="M0,{WATER}H1200" stroke="{B}" stroke-width="1.2"/>
 {ripples}
-{wake}
-<g fill="{D}">{"".join(boats)}</g>
+{birds}
+<g fill="{D}">{"".join(poles)}{vaporetto}{gondola}{taxi}{motor}</g>
 </svg>
 '''
 Path(__file__).with_name("venice.svg").write_text(svg, encoding="utf-8")
