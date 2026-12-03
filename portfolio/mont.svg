@@ -5,10 +5,13 @@
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
+<linearGradient id="rock" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="960" y2="0">
+<stop offset="0" stop-color="#55524d"/><stop offset=".48" stop-color="#6a6762"/><stop offset=".62" stop-color="#7a776f"/><stop offset="1" stop-color="#8a877f"/>
+</linearGradient>
 <mask id="refl"><rect x="0" y="430" width="1200" height="170" fill="url(#fade)"/></mask>
 <g id="m">
 <g fill="#6f6c66">
-<path d="M240,430C320,426 370,404 410,378C450,352 482,322 515,292C540,270 562,258 600,255C638,258 660,270 685,292C718,322 750,352 790,378C830,404 880,426 960,430Z"/>
+<path fill="url(#rock)" d="M240,430C320,426 370,404 410,378C450,352 482,322 515,292C540,270 562,258 600,255C638,258 660,270 685,292C718,322 750,352 790,378C830,404 880,426 960,430Z"/>
 <circle cx="470" cy="338" r="13"/><circle cx="488" cy="326" r="15"/><circle cx="506" cy="312" r="13"/>
 <circle cx="455" cy="350" r="10"/><circle cx="520" cy="300" r="11"/>
 <rect x="330" y="398" width="540" height="32"/>
@@ -35,6 +38,10 @@
 <rect x="599" y="20" width="2" height="22"/><circle cx="600" cy="17" r="2.6"/>
 <path d="M600,26l7,-5l-1,3z"/>
 </g>
+<!-- 陰影：光は右上（太陽）から。左の面と屋根の左半分を濃く，右の面を明るく -->
+<g fill="#4c4944" opacity=".85"><rect x="330" y="378" width="12.0" height="52"/><path d="M328,378L345.0,367V378Z"/><rect x="470" y="384" width="10.4" height="46"/><path d="M468,384L483.0,373V384Z"/><rect x="640" y="384" width="10.4" height="46"/><path d="M638,384L653.0,373V384Z"/><rect x="780" y="378" width="12.0" height="52"/><path d="M778,378L795.0,367V378Z"/><rect x="858" y="386" width="10.4" height="44"/><path d="M856,386L871.0,375V386Z"/><rect x="400" y="374" width="8.4" height="24"/><path d="M398,374L411.0,363V374Z"/><rect x="430" y="362" width="9.1" height="36"/><path d="M428,362L442.0,350V362Z"/><rect x="545" y="372" width="7.6" height="26"/><path d="M543,372L555.0,362V372Z"/><rect x="575" y="366" width="8.4" height="32"/><path d="M573,366L586.0,355V366Z"/><rect x="700" y="330" width="9.1" height="50"/><path d="M698,330L712.0,318V330Z"/><rect x="730" y="345" width="8.4" height="40"/><path d="M728,345L741.0,334V345Z"/><rect x="758" y="358" width="9.9" height="40"/><path d="M756,358L771.0,346V358Z"/><rect x="790" y="372" width="8.4" height="26"/><path d="M788,372L801.0,361V372Z"/><path d="M522,300L538,250H572L562,300Z"/><rect x="545" y="205" width="28" height="46"/><path d="M543,205L600,182V205Z"/><rect x="588" y="140" width="12" height="70"/><rect x="584" y="128" width="16" height="14"/><path d="M586,128L600,40V128Z"/><rect x="330" y="421" width="540" height="9" opacity=".6"/><circle cx="466" cy="342" r="9"/><circle cx="483" cy="331" r="10"/><circle cx="501" cy="317" r="9"/></g>
+<g fill="#908d85" opacity=".7"><path d="M676,322L678,228H704L710,330Z"/><rect x="662" y="214" width="16" height="36"/><path d="M661,200L680,214H661Z"/><rect x="612" y="140" width="0" height="0"/><rect x="330" y="398" width="540" height="3"/></g>
+<g fill="none" stroke-linecap="round" stroke-width="1.4"><path d="M285,426C315,420 340,414 362,404M420,392C440,380 452,372 470,360M300,414C330,410 352,400 380,392" stroke="#4c4944" opacity=".8"/><path d="M820,404C850,414 880,420 915,426M760,372C786,386 806,396 830,404" stroke="#908d85" opacity=".8"/></g>
 <!-- 窓・控え壁・矢狭間（地の色で抜く） -->
 <g fill="#f6f5f1">
 <path d="M556,240v-14a3,3 0 0 1 6,0v14zM572,240v-14a3,3 0 0 1 6,0v14zM588,240v-14a3,3 0 0 1 6,0v14zM606,240v-14a3,3 0 0 1 6,0v14zM622,240v-14a3,3 0 0 1 6,0v14zM638,240v-14a3,3 0 0 1 6,0v14z"/>
