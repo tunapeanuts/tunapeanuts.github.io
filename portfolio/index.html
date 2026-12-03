@@ -124,7 +124,7 @@ function f(){t=false;const y=scrollY,vh=innerHeight;
   m.style.transform=still?'':'translateY('+(y*.45).toFixed(1)+'px)';}
  for(const s of scenes){
   const line=s.parentElement.getBoundingClientRect().bottom;
-  const p=ease(clamp((vh-line)/(vh*.4)));       /* 水面が画面下から上がってくるにつれて現れる */
+  const p=ease(clamp((vh*1.1-line)/(vh*.3)));  /* 水面が画面下端の少し下から上がってくるにつれて現れ，上から8割の位置で完全に表示 */
   const q=clamp((line+vh*.05)/(vh*.25));        /* 水面が画面上部（上から2割）まで来てから薄れ始める */
   s.style.opacity=(parseFloat(s.dataset.op)*p*q).toFixed(3);
   if(!still){s.style.transform='translateY('+((1-p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-p)*3).toFixed(2)+'px)';}
