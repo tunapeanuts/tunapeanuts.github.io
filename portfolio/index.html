@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[名前] | Portfolio</title><meta name="description" content="[名前]のポートフォリオ．"><link rel="alternate" hreflang="en" href="en/"><script>try{const t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script><style>
 /* 配色：明るい大理石（既定）と黒大理石（ダークモード）。OS の設定に従い，ボタンで選んだ方を優先する。
-   黒大理石では斑を薄くする */
-:root{--link:#254d77;--link-h:#111;--scene-k:1}
-:root[data-theme=dark]{--marble:#16171a;--stone:#6a6862;--stone2:#3b3b3e;--slate:#e3e1db;--line:#2c2d31;--soft:#202125;--muted:#9c9991;--link:#9dbde0;--link-h:#fff;--scene-k:1.25;color-scheme:dark}
+   黒大理石では斑を薄くし，背景の場面を夜景（明かりのともった窓，月と星）に替える */
+:root{--link:#254d77;--link-h:#111;--scene-k:1;--mont:url(mont.svg);--venice:url(venice.svg);--chambord:url(chambord.svg)}
+:root[data-theme=dark]{--marble:#16171a;--stone:#6a6862;--stone2:#3b3b3e;--slate:#e3e1db;--line:#2c2d31;--soft:#202125;--muted:#9c9991;--link:#9dbde0;--link-h:#fff;--scene-k:2.3;--mont:url(mont-night.svg);--venice:url(venice-night.svg);--chambord:url(chambord-night.svg);color-scheme:dark}
 :root[data-theme=dark] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0012 .006' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .4 -3.2 0 0 0 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.07'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--marble:#16171a;--stone:#6a6862;--stone2:#3b3b3e;--slate:#e3e1db;--line:#2c2d31;--soft:#202125;--muted:#9c9991;--link:#9dbde0;--link-h:#fff;--scene-k:1.25;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--marble:#16171a;--stone:#6a6862;--stone2:#3b3b3e;--slate:#e3e1db;--line:#2c2d31;--soft:#202125;--muted:#9c9991;--link:#9dbde0;--link-h:#fff;--scene-k:2.3;--mont:url(mont-night.svg);--venice:url(venice-night.svg);--chambord:url(chambord-night.svg);color-scheme:dark}
   :root:not([data-theme=light]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0012 .006' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .4 -3.2 0 0 0 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.07'/%3E%3C/svg%3E")}}
 *{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:clip}
@@ -16,13 +16,13 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
    幅 w，高さ w/2 なので，水面から下端までは 169/600×w/2 */
 .mont{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
   right:calc(50% - 50vw);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
-  background:url(mont.svg) center/100% 100% no-repeat;opacity:.28;will-change:opacity,transform}
+  background:var(--mont) center/100% 100% no-repeat;opacity:.28;will-change:opacity,transform}
 /* 次の場面：ヴェネツィア。「02 プロジェクト」の見出しの線を水面にし，水面から浮かび上がらせる */
 .scene{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
   left:calc(50% - var(--w) / 2);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
   background:center/100% 100% no-repeat;opacity:0;will-change:opacity,transform,filter}
-.venice{background-image:url(venice.svg)}
-.chambord{background-image:url(chambord.svg)}
+.venice{background-image:var(--venice)}
+.chambord{background-image:var(--chambord)}
 /* 最後の場面の前に余白を取り，城が水面から浮かぶ場所をつくる */
 h2:has(.chambord){margin-top:max(3.2em,45vh)}
 @media(max-width:700px){.mont{--w:100vw;opacity:.2}.scene{--w:100vw}}
