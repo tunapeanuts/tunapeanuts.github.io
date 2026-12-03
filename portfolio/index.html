@@ -9,9 +9,14 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
    幅 w，高さ w/2 なので，水面から下端までは 169/600×w/2 */
 .mont{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
   right:calc(50% - 50vw);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
-  background:url(mont.svg) center/100% 100% no-repeat;opacity:.14;will-change:opacity,transform}
-@media(max-width:700px){.mont{--w:100vw;opacity:.09}}
-@media print{.mont{display:none}}
+  background:url(mont.svg) center/100% 100% no-repeat;opacity:.2;will-change:opacity,transform}
+/* 次の場面：ヴェネツィア。「02 プロジェクト」の見出しの線を水面にし，水面から浮かび上がらせる */
+.scene{--w:min(96vw,1300px);position:absolute;z-index:-1;pointer-events:none;
+  left:calc(50% - var(--w) / 2);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
+  background:center/100% 100% no-repeat;opacity:0;will-change:opacity,transform,filter}
+.venice{background-image:url(venice.svg)}
+@media(max-width:700px){.mont{--w:100vw;opacity:.13}.scene{--w:120vw}}
+@media print{.mont,.scene{display:none}}
 a{color:#254d77;text-underline-offset:3px}
 a:hover{color:#111}
 .top,main,footer{max-width:720px;margin:0 auto;padding-inline:24px}
@@ -74,7 +79,7 @@ footer a{color:var(--muted)}
 <li><b>[記事タイトル]</b><span>[掲載先]，[年月]．</span></li>
 </ul>
 
-<h2><span class="num">02</span>プロジェクト<small>Projects</small></h2>
+<h2><span class="scene venice" aria-hidden="true" data-op=".16"></span><span class="num">02</span>プロジェクト<small>Projects</small></h2>
 <ul class="items">
 <li><b>[プロジェクト名1]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
 <li><b>[プロジェクト名2]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
@@ -108,13 +113,22 @@ footer a{color:var(--muted)}
 © [名前]
 </footer>
 <script>
-(()=>{const m=document.querySelector('.mont');if(!m)return;
-const base=parseFloat(getComputedStyle(m).opacity);
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m=document.querySelector('.mont'),mBase=m?parseFloat(getComputedStyle(m).opacity):0;
+const scenes=[...document.querySelectorAll('.scene')];
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-(1-v)*(1-v);
 let t=false;
-function f(){t=false;const y=scrollY,h=innerHeight*.55,k=Math.min(1,y/h);
-m.style.opacity=(base*(1-k)*(1-k)).toFixed(3);
-m.style.transform=still?'':'translateY('+(y*.45).toFixed(1)+'px)';}
-addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});f();})();
+function f(){t=false;const y=scrollY,vh=innerHeight;
+ if(m){const k=Math.min(1,y/(vh*.55));m.style.opacity=(mBase*(1-k)*(1-k)).toFixed(3);
+  m.style.transform=still?'':'translateY('+(y*.45).toFixed(1)+'px)';}
+ for(const s of scenes){
+  const line=s.parentElement.getBoundingClientRect().bottom;
+  const p=ease(clamp((vh-line)/(vh*.4)));       /* 水面が画面下から上がってくるにつれて現れる */
+  const q=clamp((line-vh*.08)/(vh*.35));        /* 画面上部に近づくと薄れて消える */
+  s.style.opacity=(parseFloat(s.dataset.op)*p*q).toFixed(3);
+  if(!still){s.style.transform='translateY('+((1-p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-p)*3).toFixed(2)+'px)';}
+ }}
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});
+addEventListener('resize',f);f();})();
 </script>
 </body></html>
