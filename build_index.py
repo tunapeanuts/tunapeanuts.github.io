@@ -53,15 +53,14 @@ body{margin:0;color:var(--ink);font:16px/1.8 var(--font);background-color:var(--
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b4924c' stroke-opacity='.13'%3E%3Ccircle cx='0' cy='0' r='32'/%3E%3Ccircle cx='64' cy='0' r='32'/%3E%3Ccircle cx='0' cy='64' r='32'/%3E%3Ccircle cx='64' cy='64' r='32'/%3E%3Ccircle cx='32' cy='32' r='32'/%3E%3C/g%3E%3C/svg%3E")}
 a{color:var(--ai)}
 
-/* 見出し：題字だけ */
-header{color:var(--ivory);background:var(--night);text-align:center;padding:18px 16px}
-h1{margin:0;font:900 2.2rem/1 var(--font);letter-spacing:.28em;padding-left:.28em}
+/* 見出し：題字の後ろに横長のバロック宮殿（palace.svg，make_palace.py で生成） */
+header{color:var(--ivory);background:var(--night) url(palace.svg) center bottom/auto 100% no-repeat;text-align:center;padding:30px 16px 34px}
+h1{margin:0;font:900 2.2rem/1 var(--font);letter-spacing:.28em;padding-left:.28em;text-shadow:0 0 6px var(--night),0 0 18px var(--night),0 0 30px var(--night)}
 
-/* 歯飾りのコーニスと鎖の区切り */
+/* 歯飾りのコーニスと玉縁（玉と糸巻きの連なり）の区切り */
 .cornice{height:12px;background:var(--night) repeating-linear-gradient(90deg,rgba(216,192,138,.6) 0 7px,transparent 7px 12px) 0 3px/100% 6px no-repeat;
   border-top:1px solid rgba(216,192,138,.6);border-bottom:1px solid rgba(216,192,138,.6)}
-.chain{height:18px;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke-width='2'%3E%3Crect x='2' y='3' width='28' height='12' rx='6' stroke='%23b4924c'/%3E%3Crect x='20' y='3' width='28' height='12' rx='6' stroke='%23151a2b'/%3E%3Crect x='-16' y='3' width='28' height='12' rx='6' stroke='%23151a2b'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;
-  border-bottom:1px solid rgba(21,26,43,.3)}
+.bead{height:12px;background:var(--night) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='10'%3E%3Cg fill='%23d8c08a'%3E%3Cellipse cx='7' cy='5' rx='5' ry='2.8'/%3E%3Cellipse cx='14.5' cy='5' rx='1.1' ry='2.6'/%3E%3Cellipse cx='17.5' cy='5' rx='1.1' ry='2.6'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;border-bottom:1px solid rgba(216,192,138,.6)}
 
 main{max-width:760px;margin:0 auto;padding:28px 24px 16px}
 ul.blocks{list-style:none;margin:0;padding:0}
@@ -118,7 +117,7 @@ footer a:hover{color:var(--wine)}
 <header><h1>Tips</h1>
 </header>
 <div class="cornice" aria-hidden="true"></div>
-<div class="chain" aria-hidden="true"></div>
+<div class="bead" aria-hidden="true"></div>
 <main>
 <ul class="blocks">
 @@ROWS@@
