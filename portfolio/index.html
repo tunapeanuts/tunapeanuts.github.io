@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[名前] | Portfolio</title><meta name="description" content="[名前]のポートフォリオ．"><style>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[名前] | Portfolio</title><meta name="description" content="[名前]のポートフォリオ．"><link rel="alternate" hreflang="en" href="en/"><style>
 *{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:clip}
 /* 最初の画面：自己紹介と「研究実績」の見出しを画面下寄りに置く */
@@ -15,9 +15,9 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
   left:calc(50% - var(--w) / 2);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
   background:center/100% 100% no-repeat;opacity:0;will-change:opacity,transform,filter}
 .venice{background-image:url(venice.svg)}
-.chenonceau{background-image:url(chenonceau.svg)}
+.chambord{background-image:url(chambord.svg)}
 /* 最後の場面の前に余白を取り，城が水面から浮かぶ場所をつくる */
-h2:has(.chenonceau){margin-top:max(3.2em,45vh)}
+h2:has(.chambord){margin-top:max(3.2em,45vh)}
 @media(max-width:700px){.mont{--w:100vw;opacity:.2}.scene{--w:100vw}}
 @media print{.mont,.scene{display:none}}
 a{color:#254d77;text-underline-offset:3px}
@@ -29,6 +29,8 @@ a:hover{color:#111}
 .top span{display:flex;gap:18px}
 .top span a{color:var(--muted);text-decoration:none}
 .top span a:hover{color:var(--slate)}
+.top .lang{gap:5px;padding-left:18px;border-left:1px solid var(--stone2);color:var(--muted)}
+.top .lang b{color:var(--slate);font-weight:600}
 main{padding-bottom:max(56px,45vh)}  /* 最後の場面が画面の中ほどまで上がれるように */
 .intro{padding:56px 0 8px}
 h1{margin:0;font-size:2.3rem;font-weight:900;line-height:1.2;letter-spacing:.02em}
@@ -51,7 +53,7 @@ footer a{color:var(--muted)}
 @media(max-width:560px){.now{grid-template-columns:1fr;gap:0}.now dd{margin-bottom:.6em}h1{font-size:1.9rem}}
 </style><link rel="stylesheet" href="../articles/theme.css"></head>
 <body>
-<nav class="top" aria-label="サイト"><a class="brand" href="./">[名前]</a><span><a href="../">Tips</a><a href="[GitHubのURL]">GitHub</a></span></nav>
+<nav class="top" aria-label="サイト"><a class="brand" href="./">[名前]</a><span><a href="../">Tips</a><a href="[GitHubのURL]">GitHub</a><span class="lang"><b>JA</b>/<a href="en/" hreflang="en" lang="en">EN</a></span></span></nav>
 <main>
 <div class="hero">
 <div class="mont" aria-hidden="true"></div>
@@ -87,7 +89,7 @@ footer a{color:var(--muted)}
 <li><b>[プロジェクト名2]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
 </ul>
 
-<h2><span class="scene chenonceau" aria-hidden="true" data-op=".26"></span><span class="num">03</span>Tips<small>Notes</small></h2>
+<h2><span class="scene chambord" aria-hidden="true" data-op=".26"></span><span class="num">03</span>Tips<small>Notes</small></h2>
 <ul class="items">
 <li><b><a href="../">Tips</a></b><span>ブロックチェーンとデータ基盤について，調べたことを図解つきでまとめている．</span></li>
 </ul>

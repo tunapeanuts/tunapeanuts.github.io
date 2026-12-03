@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[Name] | Portfolio</title><meta name="description" content="Portfolio of [Name]."><link rel="alternate" hreflang="ja" href="../"><style>
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:clip}
+/* 最初の画面：自己紹介と「研究実績」の見出しを画面下寄りに置く */
+.hero{position:relative;min-height:max(calc(84vh - 70px),480px);display:flex;flex-direction:column;justify-content:flex-end}
+.hero>h2{margin-bottom:0}
+/* 淡いモンサンミッシェル：水面（SVG の y=431/600）を見出しの太線に合わせる。
+   幅 w，高さ w/2 なので，水面から下端までは 169/600×w/2 */
+.mont{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
+  right:calc(50% - 50vw);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
+  background:url(../mont.svg) center/100% 100% no-repeat;opacity:.28;will-change:opacity,transform}
+/* 次の場面：ヴェネツィア。「02 プロジェクト」の見出しの線を水面にし，水面から浮かび上がらせる */
+.scene{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
+  left:calc(50% - var(--w) / 2);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
+  background:center/100% 100% no-repeat;opacity:0;will-change:opacity,transform,filter}
+.venice{background-image:url(../venice.svg)}
+.chambord{background-image:url(../chambord.svg)}
+/* 最後の場面の前に余白を取り，城が水面から浮かぶ場所をつくる */
+h2:has(.chambord){margin-top:max(3.2em,45vh)}
+@media(max-width:700px){.mont{--w:100vw;opacity:.2}.scene{--w:100vw}}
+@media print{.mont,.scene{display:none}}
+a{color:#254d77;text-underline-offset:3px}
+a:hover{color:#111}
+.top,main,footer{max-width:720px;margin:0 auto;padding-inline:24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:14px;font-size:.9rem;
+  border-bottom:1px solid var(--stone2)}
+.top .brand{font-weight:700;color:inherit;text-decoration:none;letter-spacing:.04em}
+.top span{display:flex;gap:18px}
+.top span a{color:var(--muted);text-decoration:none}
+.top span a:hover{color:var(--slate)}
+.top .lang{gap:5px;padding-left:18px;border-left:1px solid var(--stone2);color:var(--muted)}
+.top .lang b{color:var(--slate);font-weight:600}
+main{padding-bottom:max(56px,45vh)}  
+.intro{padding:56px 0 8px}
+h1{margin:0;font-size:2.3rem;font-weight:900;line-height:1.2;letter-spacing:.02em}
+.aff{margin:.35em 0 1.1em;color:var(--muted)}
+.intro>p:not(.aff){margin:0 0 1.4em}
+.now{display:grid;grid-template-columns:11em 1fr;gap:.35em 1em;margin:0;font-size:.92rem}
+.now dt{color:var(--muted)}
+.now dd{margin:0}
+h2{display:flex;align-items:baseline;gap:.6em;font-size:1.15rem;margin:3.2em 0 1em}
+h2 .num{font-size:.8rem;color:var(--stone);letter-spacing:.12em;font-weight:700}
+h2 small{font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.12em}
+h3{font-size:.95rem;margin:1.6em 0 .4em}
+.items{list-style:none;margin:0;padding:0}
+.items li{margin:.75em 0;line-height:1.6}
+.items b{display:block;font-weight:600}
+.items span{display:block;color:var(--muted);font-size:.86rem}
+footer{padding-top:22px;padding-bottom:40px;font-size:.85rem;color:var(--muted)}
+footer ul{list-style:none;margin:0 0 1em;padding:0;display:flex;justify-content:center;gap:22px}
+footer a{color:var(--muted)}
+@media(max-width:560px){.now{grid-template-columns:1fr;gap:0}.now dd{margin-bottom:.6em}h1{font-size:1.9rem}}
+</style><link rel="stylesheet" href="../../articles/theme.css"></head>
+<body>
+<nav class="top" aria-label="Site"><a class="brand" href="./">[Name]</a><span><a href="../../" hreflang="ja">Tips</a><a href="[GitHub URL]">GitHub</a><span class="lang"><a href="../" hreflang="ja" lang="ja">JA</a>/<b>EN</b></span></span></nav>
+<main>
+<div class="hero">
+<div class="mont" aria-hidden="true"></div>
+<section class="intro">
+<h1>[Name]</h1>
+<p class="aff">[Position], [Affiliation]</p>
+<p>[One-sentence introduction.]</p>
+<dl class="now">
+<dt>Current focus</dt><dd>[One line]</dd>
+<dt>Research interests</dt><dd>[Keyword 1], [Keyword 2], [Keyword 3]</dd>
+</dl>
+</section>
+
+<h2><span class="num">01</span>Research<small>Publications</small></h2>
+</div>
+<h3>International Conferences</h3>
+<ul class="items">
+<li><b>[Paper title]</b><span>[Author 1], [Author 2]. [Conference], [Year].</span></li>
+</ul>
+<h3>Domestic Conferences</h3>
+<ul class="items">
+<li><b>[Presentation title]</b><span>[Author 1], [Author 2]. [Venue], [Month Year].</span></li>
+<li><b>[Presentation title]</b><span>[Author 1], [Author 2]. [Venue], [Month Year].</span></li>
+</ul>
+<h3>Articles</h3>
+<ul class="items">
+<li><b>[Article title]</b><span>[Publisher], [Month Year].</span></li>
+</ul>
+
+<h2><span class="scene venice" aria-hidden="true" data-op=".26"></span><span class="num">02</span>Projects<small>Works</small></h2>
+<ul class="items">
+<li><b>[Project 1]</b><span>[One-line summary.] [GitHub URL]</span></li>
+<li><b>[Project 2]</b><span>[One-line summary.] [GitHub URL]</span></li>
+</ul>
+
+<h2><span class="scene chambord" aria-hidden="true" data-op=".26"></span><span class="num">03</span>Tips<small>Notes</small></h2>
+<ul class="items">
+<li><b><a href="../../" hreflang="ja">Tips</a></b><span>Illustrated notes on blockchain and data infrastructure (in Japanese).</span></li>
+</ul>
+</main>
+<footer>
+<ul><li><a href="../../" hreflang="ja">Tips</a></li><li><a href="[GitHub URL]">GitHub</a></li><li><a href="[CV URL]">CV / PDF</a></li></ul>
+© [Name]
+</footer>
+<script>
+(()=>{const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const m=document.querySelector('.mont'),mBase=m?parseFloat(getComputedStyle(m).opacity):0;
+const scenes=[...document.querySelectorAll('.scene')];
+const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-(1-v)*(1-v);
+let t=false;
+function f(){t=false;const y=scrollY,vh=innerHeight;
+ if(m){const k=Math.min(1,y/(vh*.55));m.style.opacity=(mBase*(1-k)*(1-k)).toFixed(3);
+  m.style.transform=still?'':'translateY('+(y*.45).toFixed(1)+'px)';}
+ for(const s of scenes){
+  const line=s.parentElement.getBoundingClientRect().bottom;
+  const p=ease(clamp((vh*1.1-line)/(vh*.3)));  /* 水面が画面下端の少し下から上がってくるにつれて現れ，上から8割の位置で完全に表示 */
+  const q=clamp((line+vh*.05)/(vh*.25));        /* 水面が画面上部（上から2割）まで来てから薄れ始める */
+  s._p=p;s._q=q;
+ }
+ scenes.forEach((s,i)=>{const next=scenes[i+1]?scenes[i+1]._p:0;   /* 次の場面が現れるにつれて薄れる */
+  s.style.opacity=(parseFloat(s.dataset.op)*s._p*s._q*(1-next)).toFixed(3);
+  if(!still){s.style.transform='translateY('+((1-s._p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-s._p)*3).toFixed(2)+'px)';}
+ });}
+addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});
+addEventListener('resize',f);f();})();
+</script>
+</body></html>
