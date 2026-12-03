@@ -1,69 +1,97 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>[名前] | Portfolio</title><meta name="description" content="[名前]のポートフォリオ．"><style>
-:root{color-scheme:light;--bg:#fff;--ink:#202124;--muted:#666b73;--line:#dce0e4;--soft:#f6f7f8;--accent:#25364a;--green:#306346;--red:#a24040;--radius:14px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.95;overflow-wrap:anywhere}a{color:#254d77;text-underline-offset:3px}a:hover{color:#111}header,main,footer{max-width:900px;margin:auto;padding-inline:28px}.page-header{padding-top:54px;padding-bottom:26px;border-bottom:1px solid var(--line)}.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--muted)}h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.2;letter-spacing:-.04em;margin:12px 0 12px}header p{font-size:1rem;color:var(--muted);margin:0}main{padding-top:24px;padding-bottom:60px}article>p{margin:0 0 1.2em}h2{font-size:1.55rem;line-height:1.45;letter-spacing:-.025em;margin:2.5em 0 .85em;padding-bottom:.5em;border-bottom:1px solid var(--line)}h3{font-size:1.2rem;margin:1.8em 0 .65em}ul,ol{padding-left:1.5em;margin:0 0 1.4em}li{margin:.3em 0}.toc{padding:18px 22px;border:1px solid var(--line);border-radius:var(--radius);background:var(--soft);margin:22px 0 30px}.toc strong{font-size:14px;color:var(--muted)}.toc ol{columns:2;column-gap:28px;font-size:14px;margin:8px 0 0}.toc li{break-inside:avoid}.toc a{text-decoration:none;color:var(--ink)}.toc a:hover{text-decoration:underline}code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.88em;background:#eef0f2;padding:.15em .35em;border-radius:4px}pre{margin:1.3em 0;padding:17px 19px;border:1px solid var(--line);border-radius:10px;background:var(--soft);overflow-x:auto;line-height:1.6}pre code{background:transparent;padding:0;font-size:.88rem;overflow-wrap:normal}figure.diagram{margin:1.6em 0 2em;border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--bg)}figcaption{font-weight:700;font-size:1rem;margin:0 0 20px;line-height:1.55}.section-label{color:var(--muted);font-size:.85rem;font-weight:650;margin:0 0 12px;line-height:1.45}.split{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}.nodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.node{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;padding:16px 9px;min-height:62px;border:1px solid var(--line);border-radius:9px;text-align:center;background:var(--soft);font-size:15px;line-height:1.35;min-width:0}.node strong{font-weight:650}.node span{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);width:100%;padding-top:8px}.node.emphasis{border:1.5px solid #7e8998;background:#eef1f4}.node.supported span{color:var(--green)}.node.unsupported span{color:var(--red)}.center-node{max-width:320px;margin:auto}.branch-label{text-align:center;font-size:.75rem;color:var(--muted);padding-top:8px}.branch{display:block;width:100%;height:50px;overflow:visible}.branch path,.arrow path{fill:none;stroke:#737b86;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.flow{display:flex;align-items:center;gap:9px}.flow .node{flex:1}.arrow{flex:0 1 118px;min-width:55px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;color:var(--muted);font-size:.73rem;line-height:1.3}.arrow svg{width:100%;height:18px}.diagram-note{margin:16px 0 0;color:var(--muted);font-size:.82rem;line-height:1.6}.seq-scroll,.table-scroll{overflow-x:auto}.sequence{display:block;width:100%;min-width:590px;height:auto}.participant{fill:var(--soft);stroke:var(--line);stroke-width:1.2}.participant-text,.seq-label{fill:var(--ink);text-anchor:middle;font-size:14px}.participant-text{font-weight:650;font-size:15px}.lifeline{stroke:#c6cbd0;stroke-width:1.1;stroke-dasharray:5 5;fill:none}.message{stroke:#606b78;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.seq-note{fill:#f1f3f5;stroke:var(--line)}.meter-header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;color:var(--muted);font-size:.83rem;border-bottom:1px solid var(--line);padding-bottom:12px}.meter-row{margin:15px 0}.meter-label{display:flex;justify-content:space-between;font-size:.86rem;gap:10px}.meter-label span{font-variant-numeric:tabular-nums}.meter-track{height:9px;border-radius:8px;background:#e9ecef;overflow:hidden;margin-top:7px}.meter-track div{background:#62758b;height:100%;border-radius:8px}.expiry{margin-top:20px;padding:10px 12px;border:1px dashed #a8aeb5;border-radius:8px;font-size:.85rem;text-align:center;color:var(--muted)}table{border-collapse:collapse;width:100%;min-width:590px;font-size:.88rem;line-height:1.55;margin:8px 0 12px}th,td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}th{background:var(--soft);font-weight:650}td:first-child{font-weight:600}footer{padding-top:18px;padding-bottom:32px;color:var(--muted);font-size:.8rem;border-top:1px solid var(--line)}@media(max-width:600px){header,main,footer{padding-inline:17px}.page-header{padding-top:36px}figure.diagram{padding:15px 12px}.node{padding:12px 5px;font-size:.82rem}.node span{font-size:.68rem}.nodes{gap:5px}.flow{gap:5px}.arrow{min-width:39px;flex-basis:65px;font-size:.64rem}.toc ol{columns:1}.sequence{min-width:560px}h2{font-size:1.35rem}}@media print{header,main,footer{max-width:100%;padding-inline:0}.toc{display:none}figure,pre{break-inside:avoid}body{font-size:11pt}.sequence{min-width:0}.table-scroll{overflow:visible}table{min-width:0}}
+*{box-sizing:border-box}
+body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere}
+a{color:#254d77;text-underline-offset:3px}
+a:hover{color:#111}
+.top,main,footer{max-width:720px;margin:0 auto;padding-inline:24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:22px;font-size:.9rem}
+.top .brand{font-weight:700;color:inherit;text-decoration:none;letter-spacing:.04em}
+.top span{display:flex;gap:18px}
+.top span a{color:var(--muted);text-decoration:none}
+.top span a:hover{color:var(--slate)}
+main{padding-bottom:56px}
+.intro{padding:56px 0 8px}
+h1{margin:0;font-size:2.3rem;font-weight:900;line-height:1.2;letter-spacing:.02em}
+.aff{margin:.35em 0 1.1em;color:var(--muted)}
+.intro>p:not(.aff){margin:0 0 1.4em}
+.now{display:grid;grid-template-columns:11em 1fr;gap:.35em 1em;margin:0;font-size:.92rem}
+.now dt{color:var(--muted)}
+.now dd{margin:0}
+h2{display:flex;align-items:baseline;gap:.6em;font-size:1.15rem;margin:3.2em 0 1em}
+h2 .num{font-size:.8rem;color:var(--stone);letter-spacing:.12em;font-weight:700}
+h2 small{font-size:.72rem;font-weight:500;color:var(--muted);letter-spacing:.12em}
+h3{font-size:.95rem;margin:1.6em 0 .4em}
+.items{list-style:none;margin:0;padding:0}
+.items li{margin:.75em 0;line-height:1.6}
+.items b{display:block;font-weight:600}
+.items span{display:block;color:var(--muted);font-size:.86rem}
+.dated li{display:grid;grid-template-columns:7em 1fr;gap:1em}
+.dated time{color:var(--muted);font-size:.86rem;font-variant-numeric:tabular-nums}
+footer{padding-top:22px;padding-bottom:40px;font-size:.85rem;color:var(--muted)}
+footer ul{list-style:none;margin:0 0 1em;padding:0;display:flex;justify-content:center;gap:22px}
+footer a{color:var(--muted)}
+@media(max-width:560px){.now{grid-template-columns:1fr;gap:0}.now dd{margin-bottom:.6em}.dated li{grid-template-columns:1fr;gap:0}h1{font-size:1.9rem}}
 </style><link rel="stylesheet" href="../articles/theme.css"></head>
-<body><header class="page-header"><h1>[名前]</h1><p>[所属]・[学年や職位]</p></header><main><nav class="toc" aria-label="目次"><strong>目次</strong><ol><li><a href="#profile">プロフィール</a></li><li><a href="#research">研究</a></li><li><a href="#publications">業績</a></li><li><a href="#projects">プロジェクト</a></li><li><a href="#skills">スキル</a></li><li><a href="#history">経歴</a></li><li><a href="#tips">Tips</a></li><li><a href="#contact">連絡先</a></li></ol></nav><article>
-<h2 id="profile">プロフィール</h2>
-<p>[所属]で[研究分野]を研究している．主な関心は[関心のあるテーマ1]と[関心のあるテーマ2]である．[一言で自己紹介を書く]．</p>
-<div class="table-scroll" role="region" aria-label="プロフィール" tabindex="0"><table>
-<tbody>
-<tr><td>名前</td><td>[名前]（[ローマ字表記]）</td></tr>
-<tr><td>所属</td><td>[大学・研究室名]</td></tr>
-<tr><td>研究分野</td><td>[研究分野]</td></tr>
-<tr><td>キーワード</td><td>[キーワード1]，[キーワード2]，[キーワード3]</td></tr>
-</tbody>
-</table></div>
-<h2 id="research">研究</h2>
-<h3>[研究テーマ1]</h3>
-<p>[研究の背景を1〜2文で書く]．そこで，[提案手法や取り組み]を行っている．[得られた成果や現在の進捗]．</p>
-<h3>[研究テーマ2]</h3>
-<p>[研究の背景を1〜2文で書く]．[取り組みの内容]．</p>
-<h2 id="publications">業績</h2>
-<h3>論文</h3>
-<ol>
-<li>[著者1]，[著者2]：「[論文タイトル]」，[論文誌名]，[巻号]，[ページ]，[年]．</li>
-<li>[著者1]，[著者2]：「[論文タイトル]」，[論文誌名]，[巻号]，[ページ]，[年]．</li>
-</ol>
-<h3>学会発表</h3>
-<ol>
-<li>[著者1]，[著者2]：「[発表タイトル]」，[学会名]，[開催地]，[年月]．</li>
-<li>[著者1]，[著者2]：「[発表タイトル]」，[学会名]，[開催地]，[年月]．</li>
-</ol>
-<h3>受賞</h3>
-<ul>
-<li>[賞の名前]，[授与団体]，[年月]．</li>
+<body>
+<nav class="top" aria-label="サイト"><a class="brand" href="./">[名前]</a><span><a href="../">Tips</a><a href="[GitHubのURL]">GitHub</a></span></nav>
+<main>
+<section class="intro">
+<h1>[名前]</h1>
+<p class="aff">[所属]・[学年や職位]</p>
+<p>[一文で自己紹介を書く]．</p>
+<dl class="now">
+<dt>現在取り組んでいること</dt><dd>[一行で書く]</dd>
+<dt>研究関心</dt><dd>[キーワード1]，[キーワード2]，[キーワード3]</dd>
+</dl>
+</section>
+
+<h2><span class="num">01</span>研究実績<small>Research</small></h2>
+<h3>国際会議</h3>
+<ul class="items">
+<li><b>[論文タイトル]</b><span>[著者1]，[著者2]．[会議名]，[年]．</span></li>
 </ul>
-<h2 id="projects">プロジェクト</h2>
-<div class="nodes">
-<div class="node"><strong>[プロジェクト名1]</strong><span>[概要を一行で]</span></div>
-<div class="node"><strong>[プロジェクト名2]</strong><span>[概要を一行で]</span></div>
-<div class="node"><strong>[プロジェクト名3]</strong><span>[概要を一行で]</span></div>
-</div>
-<p class="diagram-note">各プロジェクトの詳細は[GitHubのURL]を参照．</p>
-<h2 id="skills">スキル</h2>
-<div class="table-scroll" role="region" aria-label="スキル" tabindex="0"><table>
-<thead><tr><th>分類</th><th>内容</th></tr></thead>
-<tbody>
-<tr><td>言語</td><td>[Python]，[Solidity]，[その他]</td></tr>
-<tr><td>ツール</td><td>[Foundry]，[Docker]，[その他]</td></tr>
-<tr><td>資格</td><td>[資格名]（[取得年]）</td></tr>
-</tbody>
-</table></div>
-<h2 id="history">経歴</h2>
-<div class="table-scroll" role="region" aria-label="経歴" tabindex="0"><table>
-<thead><tr><th>年月</th><th>内容</th></tr></thead>
-<tbody>
-<tr><td>[年月]</td><td>[大学名・学部・学科] 入学</td></tr>
-<tr><td>[年月]</td><td>[研究室名] 配属</td></tr>
-<tr><td>[年月]</td><td>[大学院名・研究科] 入学</td></tr>
-</tbody>
-</table></div>
-<h2 id="tips">Tips</h2>
-<p>調べたことや学んだことを<a href="../">Tips</a>に図解つきのメモとしてまとめている．主にブロックチェーンとデータ基盤に関する話題を扱う．</p>
-<h2 id="contact">連絡先</h2>
-<ul>
-<li>メール：[メールアドレス]</li>
-<li>GitHub：[GitHubのURL]</li>
+<h3>国内会議</h3>
+<ul class="items">
+<li><b>[発表タイトル]</b><span>[著者1]，[著者2]．[学会名]，[年月]．</span></li>
+<li><b>[発表タイトル]</b><span>[著者1]，[著者2]．[学会名]，[年月]．</span></li>
 </ul>
-</article></main><footer><a href="../">Tips</a>　·　© [名前]</footer></body></html>
+<h3>記事・解説</h3>
+<ul class="items">
+<li><b>[記事タイトル]</b><span>[掲載先]，[年月]．</span></li>
+</ul>
+
+<h2><span class="num">02</span>プロジェクト<small>Projects</small></h2>
+<ul class="items">
+<li><b>[プロジェクト名1]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
+<li><b>[プロジェクト名2]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
+</ul>
+
+<h2><span class="num">03</span>受賞<small>Awards</small></h2>
+<ul class="items">
+<li><b>[賞の名前]</b><span>[大会・授与団体]，[年月]．</span></li>
+</ul>
+
+<h2><span class="num">04</span>スキル<small>Skills</small></h2>
+<ul class="items">
+<li><b>言語</b><span>[Python]，[Solidity]，[その他]</span></li>
+<li><b>ツール</b><span>[Foundry]，[Docker]，[その他]</span></li>
+</ul>
+
+<h2><span class="num">05</span>経歴<small>Education</small></h2>
+<ul class="items dated">
+<li><time>[年月]</time><div><b>[大学院名・研究科]</b></div></li>
+<li><time>[年月]</time><div><b>[研究室名] 配属</b></div></li>
+<li><time>[年月]</time><div><b>[大学名・学部・学科]</b></div></li>
+</ul>
+
+<h2><span class="num">06</span>Tips<small>Notes</small></h2>
+<ul class="items">
+<li><b><a href="../">Tips</a></b><span>ブロックチェーンとデータ基盤について，調べたことを図解つきでまとめている．</span></li>
+</ul>
+</main>
+<footer>
+<ul><li><a href="../">Tips</a></li><li><a href="[GitHubのURL]">GitHub</a></li><li><a href="[CVのURL]">CV / PDF</a></li></ul>
+© [名前]
+</footer>
+</body></html>
