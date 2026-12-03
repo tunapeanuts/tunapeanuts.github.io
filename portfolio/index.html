@@ -9,13 +9,13 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
    幅 w，高さ w/2 なので，水面から下端までは 169/600×w/2 */
 .mont{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
   right:calc(50% - 50vw);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
-  background:url(mont.svg) center/100% 100% no-repeat;opacity:.2;will-change:opacity,transform}
+  background:url(mont.svg) center/100% 100% no-repeat;opacity:.28;will-change:opacity,transform}
 /* 次の場面：ヴェネツィア。「02 プロジェクト」の見出しの線を水面にし，水面から浮かび上がらせる */
 .scene{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
   left:calc(50% - var(--w) / 2);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
   background:center/100% 100% no-repeat;opacity:0;will-change:opacity,transform,filter}
 .venice{background-image:url(venice.svg)}
-@media(max-width:700px){.mont{--w:100vw;opacity:.13}.scene{--w:100vw}}
+@media(max-width:700px){.mont{--w:100vw;opacity:.2}.scene{--w:100vw}}
 @media print{.mont,.scene{display:none}}
 a{color:#254d77;text-underline-offset:3px}
 a:hover{color:#111}
@@ -80,7 +80,7 @@ footer a{color:var(--muted)}
 <li><b>[記事タイトル]</b><span>[掲載先]，[年月]．</span></li>
 </ul>
 
-<h2><span class="scene venice" aria-hidden="true" data-op=".16"></span><span class="num">02</span>プロジェクト<small>Projects</small></h2>
+<h2><span class="scene venice" aria-hidden="true" data-op=".26"></span><span class="num">02</span>プロジェクト<small>Projects</small></h2>
 <ul class="items">
 <li><b>[プロジェクト名1]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
 <li><b>[プロジェクト名2]</b><span>[概要を一行で]．[GitHubのURL]</span></li>
