@@ -125,7 +125,7 @@ function f(){t=false;const y=scrollY,vh=innerHeight;
  for(const s of scenes){
   const line=s.parentElement.getBoundingClientRect().bottom;
   const p=ease(clamp((vh-line)/(vh*.4)));       /* 水面が画面下から上がってくるにつれて現れる */
-  const q=clamp((line-vh*.08)/(vh*.35));        /* 画面上部に近づくと薄れて消える */
+  const q=clamp((line+vh*.05)/(vh*.25));        /* 水面が画面上部（上から2割）まで来てから薄れ始める */
   s.style.opacity=(parseFloat(s.dataset.op)*p*q).toFixed(3);
   if(!still){s.style.transform='translateY('+((1-p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-p)*3).toFixed(2)+'px)';}
  }}
