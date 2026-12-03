@@ -23,20 +23,10 @@ for p in (root / "articles").glob("*.html"):
 items.sort(reverse=True)  # 日付が新しい順（同日は新規が先，既存は元の順）
 
 
-def roman(n):
-    out = ""
-    for v, s in ((1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"),
-                 (50, "L"), (40, "XL"), (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")):
-        while n >= v:
-            out += s
-            n -= v
-    return out
-
-
 # 古い記事ほど小さいブロック番号（ブロックチェーンの高さ）にする
 total = len(items)
 rows = "\n".join(
-    f'<li><span class="no"><small>BLOCK</small>{roman(total - i)}</span>'
+    f'<li><span class="no"><small>BLOCK</small>{total - i:02d}</span>'
     f'<a href="articles/{n}">{t}</a>'
     f'<time>{m[0]}</time>'
     f'<p>{d}</p></li>'
@@ -53,7 +43,7 @@ TEMPLATE = r"""<!doctype html>
 <style>
 :root{
   --vellum:#efe8d8;--ivory:#fbf8f1;--night:#151a2b;--night2:#232b45;
-  --gold:#b4924c;--gold2:#d8c08a;--wine:#7a1f2b;--shu:#c2402d;--ai:#1f3a5f;
+  --gold:#b4924c;--gold2:#d8c08a;--wine:#7a1f2b;--ai:#1f3a5f;
   --ink:#1d2030;--mute:#5d6170;
   --font:"Noto Sans JP",system-ui,sans-serif;
 }
@@ -63,22 +53,37 @@ body{margin:0;color:var(--ink);font:16px/1.8 var(--font);background-color:var(--
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cg fill='none' stroke='%23b4924c' stroke-opacity='.13'%3E%3Ccircle cx='0' cy='0' r='32'/%3E%3Ccircle cx='64' cy='0' r='32'/%3E%3Ccircle cx='0' cy='64' r='32'/%3E%3Ccircle cx='64' cy='64' r='32'/%3E%3Ccircle cx='32' cy='32' r='32'/%3E%3C/g%3E%3C/svg%3E")}
 a{color:var(--ai)}
 
-/* 見出し：文字だけ */
-header{color:var(--ivory);background:var(--night);text-align:center;padding:18px 16px}
-h1{margin:0;font:900 2.2rem/1 var(--font);letter-spacing:.28em;padding-left:.28em}
+/* 見出し：題字と，その下のバロックの飾り（渦巻きとカルトゥーシュ） */
+header{color:var(--ivory);background:var(--night);text-align:center;padding:16px 16px 10px}
+h1{margin:0 0 4px;font:900 2.2rem/1 var(--font);letter-spacing:.28em;padding-left:.28em}
+.flourish{display:block;width:250px;height:25px;margin:0 auto}
 
-/* 和の帯（青海波）と鎖の区切り */
-.wave{height:14px;background:var(--ai) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14'%3E%3Cg fill='none' stroke='%23d8c08a' stroke-opacity='.55'%3E%3Ccircle cx='14' cy='14' r='13'/%3E%3Ccircle cx='14' cy='14' r='9'/%3E%3Ccircle cx='14' cy='14' r='5'/%3E%3C/g%3E%3C/svg%3E") repeat-x bottom}
+/* 歯飾りのコーニスと鎖の区切り */
+.cornice{height:12px;background:var(--night) repeating-linear-gradient(90deg,rgba(216,192,138,.6) 0 7px,transparent 7px 12px) 0 3px/100% 6px no-repeat;
+  border-top:1px solid rgba(216,192,138,.6);border-bottom:1px solid rgba(216,192,138,.6)}
 .chain{height:18px;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18'%3E%3Cg fill='none' stroke-width='2'%3E%3Crect x='2' y='3' width='28' height='12' rx='6' stroke='%23b4924c'/%3E%3Crect x='20' y='3' width='28' height='12' rx='6' stroke='%23151a2b'/%3E%3Crect x='-16' y='3' width='28' height='12' rx='6' stroke='%23151a2b'/%3E%3C/g%3E%3C/svg%3E") repeat-x center;
   border-bottom:1px solid rgba(21,26,43,.3)}
 
 main{max-width:760px;margin:0 auto;padding:28px 24px 16px}
 ul.blocks{list-style:none;margin:0;padding:0}
-/* ブロック：細い罫一本と淡い影 */
-.blocks li{position:relative;display:grid;grid-template-columns:56px 1fr auto;column-gap:14px;
-  align-items:baseline;margin:0 0 10px;padding:10px 18px 10px 10px;background:var(--ivory);
-  border:1px solid rgba(180,146,76,.6);box-shadow:0 2px 8px rgba(21,26,43,.06);transition:border-color .2s}
-.blocks li:hover{border-color:var(--shu)}
+/* ブロック：二重罫と四隅の鉤 */
+.blocks li{--k:var(--gold);position:relative;display:grid;grid-template-columns:56px 1fr auto;column-gap:14px;
+  align-items:baseline;margin:0 0 10px;padding:12px 20px 12px 12px;
+  border:1px solid rgba(180,146,76,.7);
+  background:
+    linear-gradient(var(--k),var(--k)) left 4px top 4px/10px 2px,
+    linear-gradient(var(--k),var(--k)) left 4px top 4px/2px 10px,
+    linear-gradient(var(--k),var(--k)) right 4px top 4px/10px 2px,
+    linear-gradient(var(--k),var(--k)) right 4px top 4px/2px 10px,
+    linear-gradient(var(--k),var(--k)) left 4px bottom 4px/10px 2px,
+    linear-gradient(var(--k),var(--k)) left 4px bottom 4px/2px 10px,
+    linear-gradient(var(--k),var(--k)) right 4px bottom 4px/10px 2px,
+    linear-gradient(var(--k),var(--k)) right 4px bottom 4px/2px 10px,
+    var(--ivory);
+  background-repeat:no-repeat;
+  box-shadow:inset 0 0 0 4px var(--ivory),inset 0 0 0 5px rgba(180,146,76,.3),0 2px 8px rgba(21,26,43,.06);
+  transition:border-color .2s}
+.blocks li:hover{--k:var(--wine);border-color:var(--wine)}
 .blocks li:last-child{margin-bottom:0}
 .no{grid-row:1/span 2;align-self:center;text-align:center;font:700 1.15rem/1 var(--font);
   letter-spacing:.06em;color:var(--wine);padding-right:4px}
@@ -109,8 +114,13 @@ footer{max-width:760px;margin:0 auto;padding:30px 24px 48px;text-align:center;fo
 }
 
 </style></head><body>
-<header><h1>Tips</h1></header>
-<div class="wave" aria-hidden="true"></div>
+<header><h1>Tips</h1>
+<svg class="flourish" viewBox="0 0 300 30" aria-hidden="true"><g fill="none" stroke="#d8c08a" stroke-width="1.1" stroke-linecap="round">
+<g id="fl"><path d="M138,15H46"/><path d="M138,15C126,15 122,5 112,7C104,9 105,19 113,18C118,17 117,11 113,12"/><path d="M138,15C128,19 120,25 108,23"/><path d="M76,15C68,15 64,22 58,21C53,20 54,14 59,15"/><path d="M46,15L40,12L34,15L40,18Z" fill="#d8c08a"/><circle cx="26" cy="15" r="1.6" fill="#d8c08a" stroke="none"/></g>
+<use href="#fl" transform="translate(300,0) scale(-1,1)"/>
+<ellipse cx="150" cy="15" rx="8" ry="11"/><path d="M150,9L154,15L150,21L146,15Z" fill="#d8c08a" stroke="none"/></g></svg>
+</header>
+<div class="cornice" aria-hidden="true"></div>
 <div class="chain" aria-hidden="true"></div>
 <main>
 <ul class="blocks">
