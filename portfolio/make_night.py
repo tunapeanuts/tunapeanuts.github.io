@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ダークモード用の夜景 *-night.svg を，昼の mont.svg / venice.svg / chambord.svg から作る。
 建物を暗い色にし，窓の明かりをともす（7割ほど，黄色く滲ませる）。空に星を瞬かせ，
-モンサンミッシェルの太陽は三日月に替えて水面に月明かりの筋を引く。
+モンサンミッシェルの太陽は三日月に替える。
 船の人はランタンを持ち（光が船の影を浮かばせ，水面に映る），飛ぶ鳥は水辺の灯の下で休ませる。
 昼の SVG を作り直したら，このスクリプトも実行する。"""
 import random
@@ -158,7 +158,7 @@ def night(name, avoid, n_stars, extra=None):
 
 
 def moon(s):
-    """同心円の太陽を，暈をまとった三日月に替え，水面に月明かりの筋を引く。"""
+    """同心円の太陽を，暈をまとった三日月に替える。"""
     sun = re.search(r'<circle cx="840" cy="170" r="62"[^>]*/>\s*<circle[^>]*r="78"[^>]*/>\s*<circle[^>]*r="96"[^>]*/>', s)
     assert sun, "太陽が見つからない"
     s = s[:sun.start()] + s[sun.end():]
@@ -168,13 +168,7 @@ def moon(s):
     s = s.replace("</defs>", defs + "</defs>", 1)
     sky = (f'<circle cx="840" cy="170" r="120" fill="url(#halo)"/>\n'
            f'<circle cx="840" cy="170" r="34" fill="{MOON}" mask="url(#crescent)" filter="url(#glow)"/>\n')
-    path = (f'<g class="shimmer" stroke="{MOON}" stroke-linecap="round" fill="none">'
-            + "".join(f'<path d="M{840+dx-w/2:.0f},{y}h{w}" stroke-width="{1.6 - i*.12:.2f}" opacity="{.55 - i*.05:.2f}"/>'
-                      for i, (y, w, dx) in enumerate(((440, 76, -6), (449, 30, 22), (458, 52, -14), (471, 64, 8),
-                                                      (486, 26, -20), (502, 46, 14), (522, 22, -4), (546, 34, 10))))
-            + "</g>\n")
-    s = s.replace("</defs>", "</defs>\n" + sky, 1)
-    return s.replace("</svg>", path + "</svg>")
+    return s.replace("</defs>", "</defs>\n" + sky, 1)
 
 
 night("mont", avoid=[(560, 640, 0), (700, 980, 40)], n_stars=34, extra=moon)
