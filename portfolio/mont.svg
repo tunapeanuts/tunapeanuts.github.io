@@ -1,23 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600">
-<!-- モンサンミッシェルのシルエット：岩山，城壁と塔，家並み，修道院，尖塔と大天使像。下に水面の映り込み -->
+<!-- モンサンミッシェル：岩山，城壁と塔，家並み，北斜面の木立，修道院（窓，控え壁），尖塔と大天使像。
+     背後に同心円の太陽，雲，海鳥。下に水面の映り込みと波 -->
 <defs>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
 </linearGradient>
 <mask id="refl"><rect x="0" y="430" width="1200" height="170" fill="url(#fade)"/></mask>
-<g id="m" fill="#6f6c66">
+<g id="m">
+<g fill="#6f6c66">
 <path d="M240,430C320,426 370,404 410,378C450,352 482,322 515,292C540,270 562,258 600,255C638,258 660,270 685,292C718,322 750,352 790,378C830,404 880,426 960,430Z"/>
+<circle cx="470" cy="338" r="13"/><circle cx="488" cy="326" r="15"/><circle cx="506" cy="312" r="13"/>
+<circle cx="455" cy="350" r="10"/><circle cx="520" cy="300" r="11"/>
 <rect x="330" y="398" width="540" height="32"/>
 <path d="M330,398h540v-6h-8v4h-6v-4h-8v4h-6v-4h-8v4h-6v-4H330z"/>
 <rect x="330" y="378" width="30" height="52"/><rect x="470" y="384" width="26" height="46"/>
 <rect x="640" y="384" width="26" height="46"/><rect x="780" y="378" width="30" height="52"/>
 <rect x="858" y="386" width="26" height="44"/>
 <path d="M328,378l17,-12l17,12zM468,384l15,-10l15,10zM638,384l15,-10l15,10zM778,378l17,-12l17,12zM856,386l15,-10l15,10z"/>
-<rect x="400" y="374" width="22" height="24"/><rect x="430" y="358" width="24" height="40"/>
-<rect x="460" y="346" width="22" height="40"/><rect x="490" y="330" width="26" height="50"/>
+<rect x="400" y="374" width="22" height="24"/><rect x="430" y="362" width="24" height="36"/>
+<rect x="545" y="372" width="20" height="26"/><rect x="575" y="366" width="22" height="32"/>
 <rect x="700" y="330" width="24" height="50"/><rect x="730" y="345" width="22" height="40"/>
 <rect x="758" y="358" width="26" height="40"/><rect x="790" y="372" width="22" height="26"/>
-<path d="M398,374l13,-11l13,11zM428,358l14,-12l14,12zM458,346l13,-11l13,11zM488,330l15,-13l15,13zM698,330l14,-12l14,12zM728,345l13,-11l13,11zM756,358l15,-12l15,12zM788,372l13,-11l13,11z"/>
+<path d="M398,374l13,-11l13,11zM428,362l14,-12l14,12zM543,372l12,-10l12,10zM573,366l13,-11l13,11zM698,330l14,-12l14,12zM728,345l13,-11l13,11zM756,358l15,-12l15,12zM788,372l13,-11l13,11z"/>
 <path d="M522,300L538,250H664L684,300Z"/>
 <path d="M648,318L652,228H704L710,330Z"/>
 <rect x="545" y="205" width="110" height="46"/>
@@ -27,15 +31,39 @@
 <rect x="584" y="128" width="32" height="14"/>
 <path d="M586,128L600,40L614,128Z"/>
 <path d="M584,142l3,-14l3,14zM610,142l3,-14l3,14z"/>
+<path d="M544,206l4,-16l4,16zM648,206l4,-16l4,16z"/>
 <rect x="599" y="20" width="2" height="22"/><circle cx="600" cy="17" r="2.6"/>
 <path d="M600,26l7,-5l-1,3z"/>
 </g>
+<!-- 窓・控え壁・矢狭間（地の色で抜く） -->
+<g fill="#f6f5f1">
+<path d="M556,240v-14a3,3 0 0 1 6,0v14zM572,240v-14a3,3 0 0 1 6,0v14zM588,240v-14a3,3 0 0 1 6,0v14zM606,240v-14a3,3 0 0 1 6,0v14zM622,240v-14a3,3 0 0 1 6,0v14zM638,240v-14a3,3 0 0 1 6,0v14z"/>
+<path d="M594,176v-18a3,3 0 0 1 6,0v18zM602,176v-18a3,3 0 0 1 6,0v18z"/>
+<circle cx="600" cy="196" r="5"/>
+<path d="M662,262v-18a2.5,2.5 0 0 1 5,0v18zM676,262v-18a2.5,2.5 0 0 1 5,0v18zM690,262v-18a2.5,2.5 0 0 1 5,0v18z"/>
+<path d="M662,300v-22a2.5,2.5 0 0 1 5,0v22zM676,300v-22a2.5,2.5 0 0 1 5,0v22zM690,300v-22a2.5,2.5 0 0 1 5,0v22z"/>
+<rect x="552" y="270" width="5" height="12"/><rect x="572" y="270" width="5" height="12"/><rect x="592" y="270" width="5" height="12"/><rect x="612" y="270" width="5" height="12"/><rect x="632" y="270" width="5" height="12"/>
+<rect x="343" y="396" width="3" height="10"/><rect x="481" y="400" width="3" height="10"/><rect x="651" y="400" width="3" height="10"/><rect x="793" y="396" width="3" height="10"/><rect x="869" y="402" width="3" height="10"/>
+<rect x="707" y="344" width="4" height="6"/><rect x="737" y="358" width="4" height="6"/><rect x="767" y="370" width="4" height="6"/><rect x="437" y="374" width="4" height="6"/><rect x="582" y="378" width="4" height="6"/>
+</g>
+<g stroke="#f6f5f1" stroke-width="1.4">
+<path d="M672,232V328M686,232V329M700,232V330"/>
+</g>
+</g>
 </defs>
+<!-- 背後：同心円の太陽と光の筋，雲，海鳥 -->
+<g fill="none" stroke="#6f6c66">
+<circle cx="840" cy="170" r="62" stroke-width="1.2"/>
+<circle cx="840" cy="170" r="78" opacity=".55"/>
+<circle cx="840" cy="170" r="96" opacity=".3"/>
+<path d="M700,120C740,112 780,118 812,114M870,118C910,110 960,116 1010,110M180,150C240,140 300,148 360,140M260,176C300,170 340,174 380,170M900,232C950,226 1000,230 1060,224" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+<path d="M330,90q8,-7 14,0q6,-7 14,0M372,108q6,-5 10,0q4,-5 10,0M300,120q5,-4 9,0q4,-4 9,0M960,70q7,-6 12,0q5,-6 12,0M1000,92q5,-4 9,0q4,-4 9,0" stroke-width="1.5" stroke-linecap="round"/>
+</g>
 <use href="#m"/>
 <g mask="url(#refl)"><use href="#m" transform="translate(0,860) scale(1,-1)"/></g>
 <g stroke="#6f6c66" stroke-linecap="round" fill="none">
 <path d="M0,431H1200" stroke-width="1.2"/>
 <path d="M880,433H1200" stroke-width="3"/>
-<path d="M120,452H330M520,470H760M860,458H1080M260,490H420M640,505H900" stroke-width="1" opacity=".5"/>
+<path d="M120,452H330M520,470H760M860,458H1080M260,490H420M640,505H900M60,520H200M980,530H1140" stroke-width="1" opacity=".5"/>
 </g>
 </svg>
