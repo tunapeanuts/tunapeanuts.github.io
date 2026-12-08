@@ -96,21 +96,21 @@ if(btn){btn.hidden=false;btn.addEventListener('click',()=>{const d=isDark()?'lig
  try{localStorage.setItem('theme',d)}catch(e){}sync()})}
 dark.addEventListener('change',sync);
 const scenes=[...document.querySelectorAll('.scene')];
-const clamp=v=>Math.max(0,Math.min(1,v)),ease=v=>1-(1-v)*(1-v);
+const clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>v*v*(3-2*v);
+/* 各場面の濃さは自分の水面（見出しの線）の位置だけで決める。
+   出る：線が画面の下端から，画面の高さの35%分上がるまでの間に浮かび上がる。
+   消える：線が画面の上から30%に来てから上端に抜けるまでの間に薄れる。 */
+const appear=(line,vh)=>smooth(clamp((vh-line)/(vh*.35)));
+const fade=(line,vh)=>smooth(clamp((line+vh*.02)/(vh*.32)));
 let t=false;
 function f(){t=false;const y=scrollY,vh=innerHeight;
- if(m){const k=Math.min(1,y/(vh*.55));m.style.opacity=(K*mBase*(1-k)*(1-k)).toFixed(3);
+ if(m){const line=m.parentElement.querySelector('h2').getBoundingClientRect().bottom;
+  m.style.opacity=(K*mBase*fade(line,vh)).toFixed(3);
   m.style.transform=still?'':'translateY('+(y*.45).toFixed(1)+'px)';}
- for(const s of scenes){
-  const line=s.parentElement.getBoundingClientRect().bottom;
-  const p=ease(clamp((vh*1.1-line)/(vh*.3)));  /* 水面が画面下端の少し下から上がってくるにつれて現れ，上から8割の位置で完全に表示 */
-  const q=clamp((line+vh*.05)/(vh*.25));        /* 水面が画面上部（上から2割）まで来てから薄れ始める */
-  s._p=p;s._q=q;
- }
- scenes.forEach((s,i)=>{const next=scenes[i+1]?scenes[i+1]._p:0;   /* 次の場面が現れるにつれて薄れる */
-  s.style.opacity=(K*parseFloat(s.dataset.op)*s._p*s._q*(1-next)).toFixed(3);
-  if(!still){s.style.transform='translateY('+((1-s._p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-s._p)*3).toFixed(2)+'px)';}
- });}
+ for(const s of scenes){const line=s.parentElement.getBoundingClientRect().bottom;
+  const p=appear(line,vh);
+  s.style.opacity=(K*parseFloat(s.dataset.op)*p*fade(line,vh)).toFixed(3);
+  if(!still){s.style.transform='translateY('+((1-p)*36).toFixed(1)+'px)';s.style.filter='blur('+((1-p)*3).toFixed(2)+'px)';}}}
 addEventListener('scroll',()=>{if(!t){t=true;requestAnimationFrame(f)}},{passive:true});
 addEventListener('resize',f);sync();})();
 </script>
