@@ -9,8 +9,9 @@
   :root:not([data-theme=light]) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='1000'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0012 .006' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .42 0 0 0 0 .4 -3.2 0 0 0 1.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)' opacity='.07'/%3E%3C/svg%3E")}}
 *{box-sizing:border-box}
 body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:clip}
-/* 最初の画面：自己紹介と「研究実績」の見出しを画面下寄りに置く */
-.hero{position:relative;min-height:max(calc(84vh - 70px),480px);display:flex;flex-direction:column;justify-content:flex-end}
+/* 最初の画面：自己紹介と「研究実績」の見出しを画面下寄りに置く。
+   高さには上限を付け，縦に長いモニターでは名前が下へ離れすぎないようにする（下の内容まで見せる） */
+.hero{position:relative;min-height:clamp(480px,calc(84vh - 70px),700px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero>h2{margin-bottom:0}
 /* 淡いモンサンミッシェル：水面（SVG の y=431/600）を見出しの太線に合わせる。
    横は本文の中央から右へ寄せる（左端を中央から幅の 0.1935 倍だけ左に。広い画面でも他の場面と同じ寄り方になる）。
