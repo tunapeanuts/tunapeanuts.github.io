@@ -14,9 +14,10 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
 .hero{position:relative;min-height:max(calc(84vh - 70px),480px);display:flex;flex-direction:column;justify-content:flex-end}
 .hero>h2{margin-bottom:0}
 /* 淡いモンサンミッシェル：水面（SVG の y=431/600）を見出しの太線に合わせる。
+   横は本文の中央から右へ寄せる（左端を中央から幅の 0.1935 倍だけ左に。広い画面でも他の場面と同じ寄り方になる）。
    幅 w，高さ w/2 なので，水面から下端までは 169/600×w/2 */
 .mont{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
-  right:calc(50% - 50vw);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
+  left:calc(50% - var(--w) * .1935);width:var(--w);aspect-ratio:2/1;bottom:calc(var(--w) * -0.14083 + 4px);
   background:var(--mont) center/100% 100% no-repeat;opacity:.28;will-change:opacity,transform}
 /* 次の場面：ヴェネツィア。「02 プロジェクト」の見出しの線を水面にし，水面から浮かび上がらせる */
 .scene{--w:min(62vw,1000px);position:absolute;z-index:-1;pointer-events:none;
@@ -26,7 +27,7 @@ body{margin:0;font-size:16px;line-height:1.8;overflow-wrap:anywhere;overflow-x:c
 .chambord{background-image:var(--chambord)}
 /* 最後の場面の前に余白を取り，城が水面から浮かぶ場所をつくる */
 h2:has(.chambord){margin-top:max(3.2em,45vh)}
-@media(max-width:700px){.mont{--w:100vw;opacity:.2}.scene{--w:100vw}}
+@media(max-width:700px){.mont{--w:100vw;opacity:.2;left:calc(50% - var(--w) / 2)}.scene{--w:100vw}}
 @media print{.mont,.scene{display:none}}
 a{color:var(--link);text-underline-offset:3px}
 a:hover{color:var(--link-h)}
